@@ -1224,7 +1224,7 @@
             <button type="button" id="sync-status-badge" onclick="window.manualSyncFirebase()"
               title="Klik untuk sinkronisasi manual ke Firebase"
               class="flex items-center gap-1.5 px-3 py-2 rounded-full bg-emerald-50 border border-emerald-200/80 text-emerald-700 text-[11px] font-bold transition hover:bg-emerald-100/80 shrink-0">
-              <i data-lucide="cloud-check" class="w-3.5 h-3.5"></i>
+              <i data-lucide="check-circle-2" class="w-3.5 h-3.5"></i>
               <span class="hidden sm:inline" id="sync-status-text">Tersinkron</span>
             </button>
 
@@ -1500,12 +1500,16 @@
     function registerSingleFilePWA() {
       if ('serviceWorker' in navigator) {
         const swCode = `
-        const CACHE_NAME = 'flowora-eduanalytics-v1';
+        const CACHE_NAME = 'flowora-eduanalytics-v2';
         self.addEventListener('install', (event) => {
           self.skipWaiting();
         });
         self.addEventListener('activate', (event) => {
-          event.waitUntil(clients.claim());
+          event.waitUntil(
+            caches.keys().then((keys) =>
+              Promise.all(keys.filter(k => k !== CACHE_NAME).map(k => caches.delete(k)))
+            ).then(() => clients.claim())
+          );
         });
         self.addEventListener('fetch', (event) => {
           event.respondWith(
@@ -4000,7 +4004,7 @@
         ? state.lastSyncedAt.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' })
         : '';
       badge.className = 'flex items-center gap-1.5 px-3 py-2 rounded-full bg-emerald-50 border border-emerald-200/80 text-emerald-700 text-[11px] font-bold transition hover:bg-emerald-100/80 shrink-0 animate-pop-in';
-      badge.innerHTML = `<i data-lucide="cloud-check" class="w-3.5 h-3.5"></i><span class="hidden sm:inline">${customLabel || (timeStr ? `Tersinkron ${timeStr}` : 'Tersinkron')}</span>`;
+      badge.innerHTML = `<i data-lucide="check-circle-2" class="w-3.5 h-3.5"></i><span class="hidden sm:inline">${customLabel || (timeStr ? `Tersinkron ${timeStr}` : 'Tersinkron')}</span>`;
       lucide.createIcons({ nodes: [badge] });
     }
 
@@ -10483,7 +10487,6 @@
       const activeTab = state.mapelKelasActiveTab || 'mapel';
       const sortedSubjects = state.subjects.slice();
       const rawClasses = (state.classes || []).filter(c => c && c.id !== ACADEMIC_CONFIG_ROW_ID && c.class_name !== ACADEMIC_CONFIG_CLASS_NAME);
-      const sortedClassNames = sortClassNamesNatural(rawClasses.map(c => c.class_name));
       const classByName = new Map(rawClasses.map(c => [String(c.class_name || '').trim().toLowerCase(), c]));
       const sortedClasses = sortedClassNames
         .map(name => classByName.get(String(name || '').trim().toLowerCase()))
@@ -10501,6 +10504,8 @@
             <span class="px-3 py-1 rounded-full ${activeTab === 'kelas' ? 'bg-emerald-50 text-emerald-700' : 'bg-indigo-50 text-indigo-700'} text-xs font-extrabold">
               ${activeTab === 'kelas' ? `${sortedClasses.length} Kelas` : `${sortedSubjects.length} Mapel`}
             </span>
+          </div>
+          ${activeTab === 'kelas' ? `
             <button type="button" onclick="window.handleOpenAddClassModal()"
               class="px-5 py-2.5 rounded-full flowora-btn-primary text-white text-xs md:text-sm font-bold flex items-center gap-2 shadow-sm shrink-0 self-start md:self-auto">
               <i data-lucide="plus" class="w-4 h-4"></i> Tambah Kelas
