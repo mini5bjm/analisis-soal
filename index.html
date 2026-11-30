@@ -12,28 +12,20 @@
   <meta name="theme-color" content="#4F46E5" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
 
-  <!-- Preconnect CDNs & Firebase for faster TLS -->
-  <link rel="preconnect" href="https://cdn.tailwindcss.com" crossorigin>
-  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-  <link rel="preconnect" href="https://cdn.sheetjs.com" crossorigin>
-  <link rel="preconnect" href="https://www.gstatic.com" crossorigin>
-  <link rel="preconnect" href="https://firestore.googleapis.com" crossorigin>
-
-  <!-- Google Fonts: Plus Jakarta Sans (non-blocking) -->
+  <!-- Google Fonts: Plus Jakarta Sans -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
-    rel="stylesheet" media="print" onload="this.media='all'">
-  <noscript><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet"></noscript>
+    rel="stylesheet">
 
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
 
-  <!-- Lucide Icons (pinned + deferred, non-blocking) -->
-  <script defer src="https://cdn.jsdelivr.net/npm/lucide@0.469.0/dist/umd/lucide.min.js"></script>
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
 
-  <!-- SheetJS (Excel .xlsx Template, Import & Ekspor - deferred so it never blocks first paint) -->
-  <script defer src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
+  <!-- SheetJS (Excel .xlsx Template, Import & Ekspor) -->
+  <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
 
   <script>
     tailwind.config = {
@@ -3779,7 +3771,7 @@
 
     function ensureXlsxLoaded() {
       if (!window.XLSX) {
-        showToast('Library Excel (.xlsx) masih dimuat atau koneksi terputus. Silakan tunggu sebentar lalu coba lagi.', 'warning');
+        showToast('Library Excel (.xlsx) gagal dimuat. Pastikan koneksi internet aktif lalu refresh halaman.', 'danger');
         return false;
       }
       return true;
@@ -4244,11 +4236,15 @@
         // Pastikan antrean sinkronisasi lokal masuk ke Firebase terlebih dahulu saat load/refresh
         await flushPendingSyncToFirebase();
 
-        // Ambil seluruh data langsung (tanpa query pre-check tambahan agar loading cepat)
-        await fetchAllFirebaseData();
+        // Cek apakah database Firebase benar-benar baru (baik koleksi teachers maupun classes masih kosong)
+        // Jangan pernah menyuntikkan ulang data dummy jika database sudah pernah diinisialisasi / data guru sengaja dihapus admin
+        const [existingTeachersSnap, existingClassesSnap] = await Promise.all([
+          getDocs(query(collection(db, 'teachers'), limit(1))),
+          getDocs(query(collection(db, 'classes'), limit(1)))
+        ]);
 
-        if (state.teachers.length === 0 && state.classes.length === 0) {
-          // Database benar-benar baru pertama kali dipakai: buat daftar kelas default & dokumen konfigurasi saja
+        if (existingTeachersSnap.empty && existingClassesSnap.empty) {
+          // Database benar-benar baru pertama kali dipakai: buat daftar kelas default & dokumen konfigurasi saja (tanpa memaksa ulang guru dummy jika sudah dihapus)
           const seedBatch = writeBatch(db);
           INITIAL_SEED_DATA.classes.forEach(c => {
             const docId = String(c.id);
@@ -4257,8 +4253,9 @@
           const cfgRow = buildAcademicConfigRow();
           seedBatch.set(doc(db, 'classes', String(cfgRow.id)), sanitizeForFirestore(cfgRow), { merge: true });
           await seedBatch.commit();
-          state.classes = structuredClone(INITIAL_SEED_DATA.classes);
         }
+
+        await fetchAllFirebaseData();
         state.lastSyncedAt = new Date();
         saveCacheToStorage();
         saveSubjectsMetaToStorage();
@@ -9361,7 +9358,7 @@
         correct_count: graded.correctCount,
         score,
         is_passed: isPassed,
-        notes: notes || (isPassed ? 'Tuntas KKM dengan baik.' : 'Melaksanakan asesmen ulang untuk mengetahui peningkatan hasil belajar')
+        notes: notes || (isPassed ? 'Tuntas KKM dengan baik.' : 'Perlu remedial pada butir soal yang belum tuntas.')
       };
 
       const prevEditingId = state.editingResultId;
@@ -9610,8 +9607,8 @@
                 ${escapeHtml(formatWeakQuestionsLabel(exam, examMeta, r.student_answers))}
               </td>
               <td>
-                <div style="font-weight:700; color:#0f172a;">Melaksanakan asesmen ulang untuk mengetahui peningkatan hasil belajar</div>
-                ${r.notes && r.notes !== 'Perlu remedial pada butir soal yang belum tuntas.' && r.notes !== 'Melaksanakan asesmen ulang untuk mengetahui peningkatan hasil belajar' ? `<div style="font-size:9px; color:#475569; margin-top:2px;">${escapeHtml(r.notes)}</div>` : ''}
+                <div style="font-weight:700; color:#0f172a;">${r.score < 55 ? 'Pembelajaran Ulang & Tes Ulang' : 'Bimbingan Tutor Sebaya'}</div>
+                ${r.notes ? `<div style="font-size:9px; color:#475569;">${escapeHtml(r.notes)}</div>` : ''}
               </td>
             </tr>
           `).join('');
@@ -10140,8 +10137,8 @@
                       ${escapeHtml(formatWeakQuestionsLabel(exam, examMeta, r.student_answers))}
                     </td>
                     <td class="py-3 px-3 text-slate-600">
-                      <div class="font-semibold text-slate-800 leading-snug">Melaksanakan asesmen ulang untuk mengetahui peningkatan hasil belajar</div>
-                      ${r.notes && r.notes !== 'Perlu remedial pada butir soal yang belum tuntas.' && r.notes !== 'Melaksanakan asesmen ulang untuk mengetahui peningkatan hasil belajar' ? `<div class="text-[11px] text-slate-400 mt-0.5">${escapeHtml(r.notes)}</div>` : ''}
+                      <div class="font-semibold text-slate-800">${r.score < 55 ? 'Pembelajaran Ulang & Tes Ulang' : 'Bimbingan Tutor Sebaya'}</div>
+                      <div class="text-[11px] text-slate-400">${escapeHtml(r.notes || '')}</div>
                     </td>
                   </tr>
                 `;
@@ -10231,7 +10228,7 @@
         const graded = scoreStudentResponse(exam, r.student_answers);
         const defaultNote = isPassed
           ? 'Tuntas KKM; diberikan pengayaan materi.'
-          : 'Melaksanakan asesmen ulang untuk mengetahui peningkatan hasil belajar';
+          : 'Perlu remedial pada butir soal yang belum tuntas.';
         const noteVal = r.notes || defaultNote;
 
         if (showPointsCol) {
@@ -10289,8 +10286,8 @@
               Number(r.score) || 0,
               Number(exam.kkm) || 75,
               Math.max(0, Number(exam.kkm) - Number(r.score)),
-              'Melaksanakan asesmen ulang untuk mengetahui peningkatan hasil belajar',
-              r.notes && r.notes !== 'Perlu remedial pada butir soal yang belum tuntas.' && r.notes !== 'Melaksanakan asesmen ulang untuk mengetahui peningkatan hasil belajar' ? r.notes : '-'
+              'Bimbingan Ulang / Tes Remedial',
+              r.notes || 'Perlu remedial pada butir soal yang belum tuntas.'
             ])
           : [['-', '-', 'Tidak ada siswa yang perlu remedial (semua tuntas KKM).', '-', '-', '-', '-', '-']])
       ];
@@ -10383,6 +10380,27 @@
             </div>
             <p class="text-xs md:text-sm text-slate-500 mt-1">
               ${activeTab === 'kelas'
+                ? 'Kelola daftar rombongan belajar / kelas madrasah, penetapan wali kelas, serta pantau jumlah siswa &amp; ulangan'
+                : 'Kelola daftar mata pelajaran madrasah dan atur urutan tampilan'
+              }
+            </p>
+          </div>
+          ${activeTab === 'kelas' ? `
+            <button type="button" onclick="window.handleOpenAddClassModal()"
+              class="px-5 py-2.5 rounded-full flowora-btn-primary text-white text-xs md:text-sm font-bold flex items-center gap-2 shadow-sm shrink-0 self-start md:self-auto">
+              <i data-lucide="plus" class="w-4 h-4"></i> Tambah Kelas
+            </button>
+          ` : `
+            <button type="button" onclick="window.handleOpenAddSubjectModal()"
+              class="px-5 py-2.5 rounded-full flowora-btn-primary text-white text-xs md:text-sm font-bold flex items-center gap-2 shadow-sm shrink-0 self-start md:self-auto">
+              <i data-lucide="plus" class="w-4 h-4"></i> Tambah Mapel
+            </button>
+          `}
+        </div>
+
+        ${activeTab === 'mapel' ? `
+          <!-- TAB 1: DAFTAR MATA PELAJARAN -->
+          <div class="space-y-4">
             <div class="overflow-x-auto custom-scroll">
               <table class="w-full text-left border-collapse">
                 <thead>
@@ -13860,7 +13878,7 @@
             missedButirHtml = `<span style="color:#047857; font-weight:700;">✓ 100% Benar</span>`;
           }
 
-          notesText = summary.notes || (summary.isPassed ? 'Tuntas mencapai KKM' : 'Melaksanakan asesmen ulang untuk mengetahui peningkatan hasil belajar');
+          notesText = summary.notes || (summary.isPassed ? 'Tuntas mencapai KKM' : 'Perlu bimbingan remedial pada butir yang belum tuntas');
         } else if (summary && !hasResult) {
           notesText = 'Belum mengikuti asesmen';
         }
@@ -14053,7 +14071,7 @@
 
           correctStr = correctItems.length > 0 ? ('No. ' + correctItems.map(i => i.number).join(', ') + ` (${correctItems.length} butir)`) : 'Tidak ada';
           missedStr = missedItems.length > 0 ? ('No. ' + missedItems.map(i => i.number).join(', ') + ` (${missedItems.length} butir)`) : '✓ 100% Benar';
-          notesVal = summary.notes || (summary.isPassed ? 'Tuntas mencapai KKM' : 'Melaksanakan asesmen ulang untuk mengetahui peningkatan hasil belajar');
+          notesVal = summary.notes || (summary.isPassed ? 'Tuntas mencapai KKM' : 'Perlu program remedial');
         } else if (summary && !hasResult) {
           notesVal = 'Belum mengikuti asesmen';
         }
@@ -14147,7 +14165,7 @@
             e.score,
             e.status,
             weakLabel,
-            e.isPassed ? 'Pengayaan Materi Lanjutan & Latihan HOTS' : 'Melaksanakan asesmen ulang untuk mengetahui peningkatan hasil belajar'
+            e.isPassed ? 'Pengayaan Materi Lanjutan & Latihan HOTS' : (e.notes || 'Bimbingan tutor sebaya & penugasan remedial')
           ]);
         });
       }
@@ -14449,7 +14467,7 @@
             missedButirHtml = `<span class="text-emerald-700 font-bold">✓ 100% Benar</span>`;
           }
 
-          notesText = summary.notes || (summary.isPassed ? 'Tuntas mencapai KKM' : 'Melaksanakan asesmen ulang untuk mengetahui peningkatan hasil belajar');
+          notesText = summary.notes || (summary.isPassed ? 'Tuntas mencapai KKM' : 'Perlu bimbingan remedial pada butir yang belum tuntas');
         } else if (summary && !hasResult) {
           notesText = 'Belum mengikuti asesmen';
         }
@@ -14621,7 +14639,7 @@
       if (el && text) el.textContent = text;
     }
 
-    async function hideRefreshLoader({ minDisplayMs = 150 } = {}) {
+    async function hideRefreshLoader({ minDisplayMs = 450 } = {}) {
       const splash = document.getElementById('session-restore-splash');
       if (!splash || splash.classList.contains('is-hidden')) return;
       const startedAt = Number(window.__sihasulLoadStart || Date.now());
@@ -14630,7 +14648,7 @@
         await sleep(minDisplayMs - elapsed);
       }
       splash.classList.add('is-fading-out');
-      await sleep(220);
+      await sleep(380);
       splash.classList.add('is-hidden');
     }
 
@@ -14643,7 +14661,7 @@
       const loaderSafetyTimer = setTimeout(() => {
         document.documentElement.classList.remove('sihasul-restoring-session');
         hideRefreshLoader({ minDisplayMs: 0 });
-      }, 3000);
+      }, 6000);
 
       const tabGuruBtn = document.getElementById('tab-role-guru');
       const tabAdminBtn = document.getElementById('tab-role-admin');
@@ -14653,7 +14671,7 @@
       if (window.lucide) lucide.createIcons();
       registerSingleFilePWA();
       loadAcademicSettingsFromStorage();
-      const hasCachedData = loadCacheFromStorage();
+      loadCacheFromStorage();
       populateLoginAcademicSelectors({ preserveSelection: false });
 
       const loginYearEl = document.getElementById('login-academic-year');
@@ -14665,7 +14683,7 @@
 
       // Pulihkan workspace terlebih dahulu secara instan agar tidak ada jeda / flash halaman login saat refresh
       if (savedSession?.currentUser) {
-        setRefreshLoaderStatus('Memulihkan sesi...');
+        setRefreshLoaderStatus('Memulihkan sesi & menyinkronkan data...');
         if (savedSession.currentUser.role === 'admin') {
           savedSession.currentUser.full_name = 'Administrator';
           savedSession.currentUser.subject = 'MIS. Nurul Islam Km. 5';
@@ -14690,15 +14708,11 @@
         await enterWorkspace({ animate: false, fromRefresh: true });
         document.documentElement.classList.remove('sihasul-restoring-session');
         updateSyncBadge('syncing', 'Menyinkronkan...');
-        if (hasCachedData) {
-          clearTimeout(loaderSafetyTimer);
-          hideRefreshLoader({ minDisplayMs: 120 });
-        }
       } else {
         setRefreshLoaderStatus('Menyiapkan halaman masuk...');
         document.documentElement.classList.remove('sihasul-restoring-session');
         clearTimeout(loaderSafetyTimer);
-        await hideRefreshLoader({ minDisplayMs: 120 });
+        await hideRefreshLoader({ minDisplayMs: 520 });
       }
 
       const authCheckPromise = (async () => {
@@ -14728,17 +14742,17 @@
         }
       })();
 
-      if (state.currentUser && !hasCachedData) {
+      if (state.currentUser) {
         setRefreshLoaderStatus('Menyinkronkan data terbaru dari Firebase...');
       }
 
       const setupPromise = autoSetupDatabase();
 
-      // Jika belum ada cache lokal saat sesi aktif, tunggu maksimal 700ms sebelum tampilkan workspace
-      if (state.currentUser && !hasCachedData) {
-        await Promise.race([Promise.all([authCheckPromise, setupPromise]), sleep(700)]);
+      // Di workspace (sesi aktif): tunggu auth & sync hingga maksimal 1.4 detik lalu fade-out mulus
+      if (state.currentUser) {
+        await Promise.race([Promise.all([authCheckPromise, setupPromise]), sleep(1400)]);
         clearTimeout(loaderSafetyTimer);
-        await hideRefreshLoader({ minDisplayMs: 150 });
+        await hideRefreshLoader({ minDisplayMs: 520 });
       }
 
       await Promise.all([authCheckPromise, setupPromise]);
@@ -14782,7 +14796,7 @@
 
       if (window.lucide) lucide.createIcons();
       clearTimeout(loaderSafetyTimer);
-      await hideRefreshLoader({ minDisplayMs: 120 });
+      await hideRefreshLoader({ minDisplayMs: 480 });
     }
 
     if (document.readyState === 'loading') {
