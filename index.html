@@ -12,20 +12,28 @@
   <meta name="theme-color" content="#4F46E5" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
 
-  <!-- Google Fonts: Plus Jakarta Sans -->
+  <!-- Preconnect CDNs & Firebase for faster TLS -->
+  <link rel="preconnect" href="https://cdn.tailwindcss.com" crossorigin>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="preconnect" href="https://cdn.sheetjs.com" crossorigin>
+  <link rel="preconnect" href="https://www.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://firestore.googleapis.com" crossorigin>
+
+  <!-- Google Fonts: Plus Jakarta Sans (non-blocking) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
-    rel="stylesheet">
+    rel="stylesheet" media="print" onload="this.media='all'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet"></noscript>
 
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
 
-  <!-- Lucide Icons -->
-  <script src="https://unpkg.com/lucide@latest"></script>
+  <!-- Lucide Icons (pinned + deferred, non-blocking) -->
+  <script defer src="https://cdn.jsdelivr.net/npm/lucide@0.469.0/dist/umd/lucide.min.js"></script>
 
-  <!-- SheetJS (Excel .xlsx Template, Import & Ekspor) -->
-  <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
+  <!-- SheetJS (Excel .xlsx Template, Import & Ekspor - deferred so it never blocks first paint) -->
+  <script defer src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
 
   <script>
     tailwind.config = {
@@ -3771,7 +3779,7 @@
 
     function ensureXlsxLoaded() {
       if (!window.XLSX) {
-        showToast('Library Excel (.xlsx) gagal dimuat. Pastikan koneksi internet aktif lalu refresh halaman.', 'danger');
+        showToast('Library Excel (.xlsx) masih dimuat atau koneksi terputus. Silakan tunggu sebentar lalu coba lagi.', 'warning');
         return false;
       }
       return true;
@@ -4236,15 +4244,11 @@
         // Pastikan antrean sinkronisasi lokal masuk ke Firebase terlebih dahulu saat load/refresh
         await flushPendingSyncToFirebase();
 
-        // Cek apakah database Firebase benar-benar baru (baik koleksi teachers maupun classes masih kosong)
-        // Jangan pernah menyuntikkan ulang data dummy jika database sudah pernah diinisialisasi / data guru sengaja dihapus admin
-        const [existingTeachersSnap, existingClassesSnap] = await Promise.all([
-          getDocs(query(collection(db, 'teachers'), limit(1))),
-          getDocs(query(collection(db, 'classes'), limit(1)))
-        ]);
+        // Ambil seluruh data langsung (tanpa query pre-check tambahan agar loading cepat)
+        await fetchAllFirebaseData();
 
-        if (existingTeachersSnap.empty && existingClassesSnap.empty) {
-          // Database benar-benar baru pertama kali dipakai: buat daftar kelas default & dokumen konfigurasi saja (tanpa memaksa ulang guru dummy jika sudah dihapus)
+        if (state.teachers.length === 0 && state.classes.length === 0) {
+          // Database benar-benar baru pertama kali dipakai: buat daftar kelas default & dokumen konfigurasi saja
           const seedBatch = writeBatch(db);
           INITIAL_SEED_DATA.classes.forEach(c => {
             const docId = String(c.id);
@@ -4253,9 +4257,8 @@
           const cfgRow = buildAcademicConfigRow();
           seedBatch.set(doc(db, 'classes', String(cfgRow.id)), sanitizeForFirestore(cfgRow), { merge: true });
           await seedBatch.commit();
+          state.classes = structuredClone(INITIAL_SEED_DATA.classes);
         }
-
-        await fetchAllFirebaseData();
         state.lastSyncedAt = new Date();
         saveCacheToStorage();
         saveSubjectsMetaToStorage();
@@ -10380,16 +10383,6 @@
             </div>
             <p class="text-xs md:text-sm text-slate-500 mt-1">
               ${activeTab === 'kelas'
-                ? 'Kelola daftar rombongan belajar / kelas madrasah, penetapan wali kelas, serta pantau jumlah siswa &amp; ulangan'
-                : 'Kelola daftar mata pelajaran madrasah dan atur urutan tampilan'
-              }
-            </p>
-          </div>
-          ${activeTab === 'kelas' ? `
-            <button type="button" onclick="window.handleOpenAddClassModal()"
-        ${activeTab === 'mapel' ? `
-          <!-- TAB 1: DAFTAR MATA PELAJARAN -->
-          <div class="space-y-4">
             <div class="overflow-x-auto custom-scroll">
               <table class="w-full text-left border-collapse">
                 <thead>
@@ -14628,7 +14621,7 @@
       if (el && text) el.textContent = text;
     }
 
-    async function hideRefreshLoader({ minDisplayMs = 450 } = {}) {
+    async function hideRefreshLoader({ minDisplayMs = 150 } = {}) {
       const splash = document.getElementById('session-restore-splash');
       if (!splash || splash.classList.contains('is-hidden')) return;
       const startedAt = Number(window.__sihasulLoadStart || Date.now());
@@ -14637,7 +14630,7 @@
         await sleep(minDisplayMs - elapsed);
       }
       splash.classList.add('is-fading-out');
-      await sleep(380);
+      await sleep(220);
       splash.classList.add('is-hidden');
     }
 
@@ -14650,7 +14643,7 @@
       const loaderSafetyTimer = setTimeout(() => {
         document.documentElement.classList.remove('sihasul-restoring-session');
         hideRefreshLoader({ minDisplayMs: 0 });
-      }, 6000);
+      }, 3000);
 
       const tabGuruBtn = document.getElementById('tab-role-guru');
       const tabAdminBtn = document.getElementById('tab-role-admin');
@@ -14660,7 +14653,7 @@
       if (window.lucide) lucide.createIcons();
       registerSingleFilePWA();
       loadAcademicSettingsFromStorage();
-      loadCacheFromStorage();
+      const hasCachedData = loadCacheFromStorage();
       populateLoginAcademicSelectors({ preserveSelection: false });
 
       const loginYearEl = document.getElementById('login-academic-year');
@@ -14672,7 +14665,7 @@
 
       // Pulihkan workspace terlebih dahulu secara instan agar tidak ada jeda / flash halaman login saat refresh
       if (savedSession?.currentUser) {
-        setRefreshLoaderStatus('Memulihkan sesi & menyinkronkan data...');
+        setRefreshLoaderStatus('Memulihkan sesi...');
         if (savedSession.currentUser.role === 'admin') {
           savedSession.currentUser.full_name = 'Administrator';
           savedSession.currentUser.subject = 'MIS. Nurul Islam Km. 5';
@@ -14697,11 +14690,15 @@
         await enterWorkspace({ animate: false, fromRefresh: true });
         document.documentElement.classList.remove('sihasul-restoring-session');
         updateSyncBadge('syncing', 'Menyinkronkan...');
+        if (hasCachedData) {
+          clearTimeout(loaderSafetyTimer);
+          hideRefreshLoader({ minDisplayMs: 120 });
+        }
       } else {
         setRefreshLoaderStatus('Menyiapkan halaman masuk...');
         document.documentElement.classList.remove('sihasul-restoring-session');
         clearTimeout(loaderSafetyTimer);
-        await hideRefreshLoader({ minDisplayMs: 520 });
+        await hideRefreshLoader({ minDisplayMs: 120 });
       }
 
       const authCheckPromise = (async () => {
@@ -14731,17 +14728,17 @@
         }
       })();
 
-      if (state.currentUser) {
+      if (state.currentUser && !hasCachedData) {
         setRefreshLoaderStatus('Menyinkronkan data terbaru dari Firebase...');
       }
 
       const setupPromise = autoSetupDatabase();
 
-      // Di workspace (sesi aktif): tunggu auth & sync hingga maksimal 1.4 detik lalu fade-out mulus
-      if (state.currentUser) {
-        await Promise.race([Promise.all([authCheckPromise, setupPromise]), sleep(1400)]);
+      // Jika belum ada cache lokal saat sesi aktif, tunggu maksimal 700ms sebelum tampilkan workspace
+      if (state.currentUser && !hasCachedData) {
+        await Promise.race([Promise.all([authCheckPromise, setupPromise]), sleep(700)]);
         clearTimeout(loaderSafetyTimer);
-        await hideRefreshLoader({ minDisplayMs: 520 });
+        await hideRefreshLoader({ minDisplayMs: 150 });
       }
 
       await Promise.all([authCheckPromise, setupPromise]);
@@ -14785,7 +14782,7 @@
 
       if (window.lucide) lucide.createIcons();
       clearTimeout(loaderSafetyTimer);
-      await hideRefreshLoader({ minDisplayMs: 480 });
+      await hideRefreshLoader({ minDisplayMs: 120 });
     }
 
     if (document.readyState === 'loading') {
