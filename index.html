@@ -12,20 +12,28 @@
   <meta name="theme-color" content="#4F46E5" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
 
-  <!-- Google Fonts: Plus Jakarta Sans -->
+  <!-- Preconnect CDNs & Firebase for faster TLS -->
+  <link rel="preconnect" href="https://cdn.tailwindcss.com" crossorigin>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="preconnect" href="https://cdn.sheetjs.com" crossorigin>
+  <link rel="preconnect" href="https://www.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://firestore.googleapis.com" crossorigin>
+
+  <!-- Google Fonts: Plus Jakarta Sans (non-blocking) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
-    rel="stylesheet">
+    rel="stylesheet" media="print" onload="this.media='all'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet"></noscript>
 
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
 
-  <!-- Lucide Icons -->
-  <script src="https://unpkg.com/lucide@latest"></script>
+  <!-- Lucide Icons (pinned + deferred, non-blocking) -->
+  <script defer src="https://cdn.jsdelivr.net/npm/lucide@0.469.0/dist/umd/lucide.min.js"></script>
 
-  <!-- SheetJS (Excel .xlsx Template, Import & Ekspor) -->
-  <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
+  <!-- SheetJS (Excel .xlsx Template, Import & Ekspor - deferred so it never blocks first paint) -->
+  <script defer src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
 
   <script>
     tailwind.config = {
@@ -245,15 +253,19 @@
     }
 
     @keyframes floworaShake {
-      0%, 100% {
+
+      0%,
+      100% {
         transform: translateX(0);
       }
 
-      20%, 60% {
+      20%,
+      60% {
         transform: translateX(-7px);
       }
 
-      40%, 80% {
+      40%,
+      80% {
         transform: translateX(7px);
       }
     }
@@ -469,11 +481,35 @@
         border: 1px solid #cbd5e1;
       }
 
-      .pr-pill-emerald { background: #ecfdf5; color: #047857; border-color: #a7f3d0; }
-      .pr-pill-amber { background: #fffbeb; color: #b45309; border-color: #fde68a; }
-      .pr-pill-rose { background: #fff1f2; color: #be123c; border-color: #fecdd3; }
-      .pr-pill-indigo { background: #eef2ff; color: #4338ca; border-color: #c7d2fe; }
-      .pr-pill-slate { background: #f1f5f9; color: #334155; border-color: #cbd5e1; }
+      .pr-pill-emerald {
+        background: #ecfdf5;
+        color: #047857;
+        border-color: #a7f3d0;
+      }
+
+      .pr-pill-amber {
+        background: #fffbeb;
+        color: #b45309;
+        border-color: #fde68a;
+      }
+
+      .pr-pill-rose {
+        background: #fff1f2;
+        color: #be123c;
+        border-color: #fecdd3;
+      }
+
+      .pr-pill-indigo {
+        background: #eef2ff;
+        color: #4338ca;
+        border-color: #c7d2fe;
+      }
+
+      .pr-pill-slate {
+        background: #f1f5f9;
+        color: #334155;
+        border-color: #cbd5e1;
+      }
 
       .pr-table {
         width: 100%;
@@ -572,9 +608,23 @@
         line-height: 1;
       }
 
-      .pr-ans-ok { background: #dcfce7; color: #15803d; border-color: #bbf7d0; }
-      .pr-ans-partial { background: #fef3c7; color: #b45309; border-color: #fde68a; }
-      .pr-ans-bad { background: #fee2e2; color: #b91c1c; border-color: #fecaca; }
+      .pr-ans-ok {
+        background: #dcfce7;
+        color: #15803d;
+        border-color: #bbf7d0;
+      }
+
+      .pr-ans-partial {
+        background: #fef3c7;
+        color: #b45309;
+        border-color: #fde68a;
+      }
+
+      .pr-ans-bad {
+        background: #fee2e2;
+        color: #b91c1c;
+        border-color: #fecaca;
+      }
 
       .pr-section-break {
         page-break-before: always;
@@ -593,7 +643,7 @@
 
       #flowora-app-root,
       #app-view,
-      #app-view > div,
+      #app-view>div,
       .main-scroll-area {
         position: static !important;
         height: auto !important;
@@ -786,33 +836,76 @@
     }
 
     @keyframes sihasulSpin {
-      to { transform: rotate(360deg); }
+      to {
+        transform: rotate(360deg);
+      }
     }
 
     @keyframes sihasulAura {
-      0%, 100% { transform: scale(0.92); opacity: 0.55; }
-      50% { transform: scale(1.1); opacity: 1; }
+
+      0%,
+      100% {
+        transform: scale(0.92);
+        opacity: 0.55;
+      }
+
+      50% {
+        transform: scale(1.1);
+        opacity: 1;
+      }
     }
 
     @keyframes sihasulFloat {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-2.5px); }
+
+      0%,
+      100% {
+        transform: translateY(0);
+      }
+
+      50% {
+        transform: translateY(-2.5px);
+      }
     }
 
     @keyframes sihasulSweep {
-      0% { transform: translateX(-110%); }
-      50% { transform: translateX(130%); }
-      100% { transform: translateX(260%); }
+      0% {
+        transform: translateX(-110%);
+      }
+
+      50% {
+        transform: translateX(130%);
+      }
+
+      100% {
+        transform: translateX(260%);
+      }
     }
 
     @keyframes sihasulDot {
-      0%, 80%, 100% { transform: scale(0.65); opacity: 0.35; }
-      40% { transform: scale(1.15); opacity: 1; }
+
+      0%,
+      80%,
+      100% {
+        transform: scale(0.65);
+        opacity: 0.35;
+      }
+
+      40% {
+        transform: scale(1.15);
+        opacity: 1;
+      }
     }
 
     @keyframes sihasulCardIn {
-      from { opacity: 0; transform: translateY(8px) scale(0.97); }
-      to { opacity: 1; transform: translateY(0) scale(1); }
+      from {
+        opacity: 0;
+        transform: translateY(8px) scale(0.97);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
     }
   </style>
   <script>
@@ -879,7 +972,8 @@
     </div>
 
     <!-- ==================== VIEW 1: LOGIN SCREEN ==================== -->
-    <div id="auth-view" class="w-full h-full min-h-0 overflow-y-auto custom-scroll flex items-start lg:items-center justify-center p-4 md:p-8">
+    <div id="auth-view"
+      class="w-full h-full min-h-0 overflow-y-auto custom-scroll flex items-start lg:items-center justify-center p-4 md:p-8">
       <div id="auth-card"
         class="w-full max-w-5xl my-auto grid grid-cols-1 lg:grid-cols-12 glass-surface rounded-3xl overflow-hidden shadow-2xl border border-white/80 animate-view-in">
 
@@ -969,12 +1063,14 @@
                 Tahun Ajaran
               </label>
               <div class="relative">
-                <i data-lucide="calendar" class="w-4 h-4 text-slate-400 absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+                <i data-lucide="calendar"
+                  class="w-4 h-4 text-slate-400 absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none"></i>
                 <select id="login-academic-year" required
                   class="w-full pl-11 pr-10 py-3 rounded-2xl bg-slate-50 border border-slate-200 text-sm font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white transition appearance-none cursor-pointer">
                   <option value="2026/2027">2026/2027</option>
                 </select>
-                <i data-lucide="chevron-down" class="w-4 h-4 text-slate-400 absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+                <i data-lucide="chevron-down"
+                  class="w-4 h-4 text-slate-400 absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none"></i>
               </div>
             </div>
 
@@ -983,13 +1079,15 @@
                 Semester
               </label>
               <div class="relative">
-                <i data-lucide="calendar-days" class="w-4 h-4 text-slate-400 absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+                <i data-lucide="calendar-days"
+                  class="w-4 h-4 text-slate-400 absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none"></i>
                 <select id="login-semester" required
                   class="w-full pl-11 pr-10 py-3 rounded-2xl bg-slate-50 border border-slate-200 text-sm font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white transition appearance-none cursor-pointer">
                   <option value="Ganjil">Ganjil</option>
                   <option value="Genap">Genap</option>
                 </select>
-                <i data-lucide="chevron-down" class="w-4 h-4 text-slate-400 absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+                <i data-lucide="chevron-down"
+                  class="w-4 h-4 text-slate-400 absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none"></i>
               </div>
             </div>
 
@@ -997,7 +1095,8 @@
               class="p-3.5 rounded-2xl bg-indigo-50/80 border border-indigo-100 text-xs text-indigo-900 flex items-start gap-2.5">
               <i data-lucide="info" class="w-4 h-4 text-indigo-600 shrink-0 mt-0.5"></i>
               <span id="auth-helper-text">
-                <strong>Mode Guru:</strong> Validasi langsung ke koleksi <code>teachers</code> di Cloud Firestore (Firebase)
+                <strong>Mode Guru:</strong> Validasi langsung ke koleksi <code>teachers</code> di Cloud Firestore
+                (Firebase)
                 menggunakan Username/NIP & Password.
               </span>
             </div>
@@ -1021,7 +1120,8 @@
         class="no-print hidden lg:hidden fixed inset-0 bg-slate-900/45 backdrop-blur-xs z-40 transition-opacity"></div>
 
       <!-- DESKTOP LEFT SIDEBAR / MOBILE SLIDE-OUT DRAWER -->
-      <aside id="app-sidebar" class="desktop-sidebar no-print w-72 h-full min-h-0 glass-sidebar flex-col justify-between gap-3 p-4 shrink-0 z-50 lg:z-20 overflow-hidden">
+      <aside id="app-sidebar"
+        class="desktop-sidebar no-print w-72 h-full min-h-0 glass-sidebar flex-col justify-between gap-3 p-4 shrink-0 z-50 lg:z-20 overflow-hidden">
         <div class="flex-1 min-h-0 overflow-y-auto custom-scroll pr-0.5 pb-1">
           <!-- Brand Logo -->
           <div class="flex items-center justify-between px-2 mb-5">
@@ -1054,8 +1154,10 @@
             <div class="flex items-center gap-2.5 min-w-0">
               <i data-lucide="calendar-range" class="w-4 h-4 text-indigo-600 shrink-0"></i>
               <div class="min-w-0">
-                <div class="text-[10px] font-bold uppercase tracking-wider text-indigo-500 leading-none">Tahun Ajaran</div>
-                <div id="sidebar-period-text" class="text-xs font-extrabold text-indigo-950 truncate mt-0.5">2026/2027 • Ganjil</div>
+                <div class="text-[10px] font-bold uppercase tracking-wider text-indigo-500 leading-none">Tahun Ajaran
+                </div>
+                <div id="sidebar-period-text" class="text-xs font-extrabold text-indigo-950 truncate mt-0.5">2026/2027 •
+                  Ganjil</div>
               </div>
             </div>
             <button type="button" id="btn-sidebar-period-edit" onclick="window.navigatePengaturanSubmenu('periode')"
@@ -1110,7 +1212,8 @@
               <i data-lucide="menu" class="w-5 h-5"></i>
             </button>
             <div class="min-w-0">
-              <h1 id="page-header-title" class="text-base md:text-xl font-extrabold text-slate-900 truncate">Dashboard</h1>
+              <h1 id="page-header-title" class="text-base md:text-xl font-extrabold text-slate-900 truncate">Dashboard
+              </h1>
               <p id="page-header-subtitle" class="text-xs text-slate-500 hidden sm:block truncate">Ringkasan ketuntasan
                 klasikal dan performa ulangan siswa</p>
             </div>
@@ -1141,7 +1244,8 @@
             </div>
 
             <button type="button" id="btn-logout-mobile" onclick="window.handleLogout()"
-              class="lg:hidden p-2.5 rounded-full bg-slate-100 text-slate-600 hover:text-rose-600 transition" title="Keluar">
+              class="lg:hidden p-2.5 rounded-full bg-slate-100 text-slate-600 hover:text-rose-600 transition"
+              title="Keluar">
               <i data-lucide="log-out" class="w-4 h-4"></i>
             </button>
           </div>
@@ -1207,8 +1311,7 @@
     </div>
 
     <!-- ==================== FORM MODAL DIALOG (MAPEL / SISWA / GURU) ==================== -->
-    <div id="form-modal-backdrop"
-      onclick="if (event.target === this) window.closeFormModal()"
+    <div id="form-modal-backdrop" onclick="if (event.target === this) window.closeFormModal()"
       class="hidden fixed inset-0 bg-slate-900/45 backdrop-blur-sm z-[60] flex items-center justify-center p-4">
       <div id="form-modal-card"
         class="w-full max-w-lg glass-surface bg-white rounded-3xl p-6 md:p-7 shadow-2xl border border-slate-100 animate-pop-in max-h-[92vh] flex flex-col">
@@ -1221,13 +1324,16 @@
             <div class="min-w-0">
               <div class="flex items-center gap-2 flex-wrap">
                 <h3 id="form-modal-title" class="text-base md:text-lg font-extrabold text-slate-900">Kelola Data</h3>
-                <span id="form-modal-badge" class="hidden px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-700 text-[10px] font-extrabold uppercase">Mode Edit</span>
+                <span id="form-modal-badge"
+                  class="hidden px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-700 text-[10px] font-extrabold uppercase">Mode
+                  Edit</span>
               </div>
               <p id="form-modal-subtitle" class="text-xs text-slate-500 mt-0.5"></p>
             </div>
           </div>
           <button type="button" onclick="window.closeFormModal()"
-            class="p-2 rounded-full hover:bg-slate-100 text-slate-400 hover:text-slate-600 transition shrink-0" title="Tutup">
+            class="p-2 rounded-full hover:bg-slate-100 text-slate-400 hover:text-slate-600 transition shrink-0"
+            title="Tutup">
             <i data-lucide="x" class="w-5 h-5"></i>
           </button>
         </div>
@@ -1241,8 +1347,7 @@
       <div id="action-anim-card"
         class="w-full max-w-sm glass-surface bg-white/95 rounded-3xl p-7 shadow-2xl border border-white/90 text-center space-y-4 animate-pop-in">
         <div class="relative w-16 h-16 mx-auto flex items-center justify-center">
-          <span id="action-anim-ring"
-            class="absolute inset-0 rounded-full bg-indigo-500/25 animate-pulse-ring"></span>
+          <span id="action-anim-ring" class="absolute inset-0 rounded-full bg-indigo-500/25 animate-pulse-ring"></span>
           <div id="action-anim-icon-wrap"
             class="relative w-16 h-16 rounded-2xl bg-gradient-to-br from-indigo-600 to-purple-600 text-white flex items-center justify-center shadow-lg shadow-indigo-500/30 transition-all duration-300">
           </div>
@@ -1253,7 +1358,8 @@
         </div>
         <div id="action-anim-progress-track" class="w-full h-1.5 bg-slate-100 rounded-full overflow-hidden">
           <div id="action-anim-progress-bar"
-            class="h-full w-2/5 rounded-full bg-gradient-to-r from-indigo-600 via-purple-600 to-indigo-600 animate-progress-sweep"></div>
+            class="h-full w-2/5 rounded-full bg-gradient-to-r from-indigo-600 via-purple-600 to-indigo-600 animate-progress-sweep">
+          </div>
         </div>
       </div>
     </div>
@@ -1695,8 +1801,8 @@
         { id: '44444444-4444-4444-8444-444444444404', exam_id: '33333333-3333-4333-8333-333333333301', student_name: 'Dimas Anggara', student_nis: '102404', student_answers: 'ABCDABDDAA', correct_count: 8, score: 80, is_passed: true, notes: 'Tuntas KKM.' },
         { id: '44444444-4444-4444-8444-444444444405', exam_id: '33333333-3333-4333-8333-333333333301', student_name: 'Eka Putri Maharani', student_nis: '102405', student_answers: 'ABCCABCAAA', correct_count: 8, score: 80, is_passed: true, notes: 'Tuntas KKM.' },
         { id: '44444444-4444-4444-8444-444444444406', exam_id: '33333333-3333-4333-8333-333333333301', student_name: 'Fajar Nugraha', student_nis: '102406', student_answers: 'ABCAABCCAA', correct_count: 7, score: 70, is_passed: false, notes: 'Remedial indikator persamaan logaritma (Soal No 8-10).' },
-        { id: '44444444-4444-4444-8444-444444444407', exam_id: '33333333-3333-4333-8333-333333333301', student_name: 'Gilang Ramadhan', student_nis: '102407', student_answers: 'ABBAABCCDD', correct_count: 6, score: 60, is_passed: false, notes: 'Perlu bimbingan tutor sebaya.' },
-        { id: '44444444-4444-4444-8444-444444444408', exam_id: '33333333-3333-4333-8333-333333333301', student_name: 'Hana Saraswati', student_nis: '102408', student_answers: 'AACAABBCDD', correct_count: 5, score: 50, is_passed: false, notes: 'Wajib mengikuti pembelajaran ulang.' },
+        { id: '44444444-4444-4444-8444-444444444407', exam_id: '33333333-3333-4333-8333-333333333301', student_name: 'Gilang Ramadhan', student_nis: '102407', student_answers: 'ABBAABCCDD', correct_count: 6, score: 60, is_passed: false, notes: 'Melaksanakan asesmen ulang untuk mengetahui peningkatan hasil belajar' },
+        { id: '44444444-4444-4444-8444-444444444408', exam_id: '33333333-3333-4333-8333-333333333301', student_name: 'Hana Saraswati', student_nis: '102408', student_answers: 'AACAABBCDD', correct_count: 5, score: 50, is_passed: false, notes: 'Melaksanakan asesmen ulang untuk mengetahui peningkatan hasil belajar' },
         // Results for Exam 2 (Key: BCDEABCDEA, KKM: 78)
         { id: '44444444-4444-4444-8444-444444444409', exam_id: '33333333-3333-4333-8333-333333333302', student_name: 'Indra Lesmana', student_nis: '112401', student_answers: 'BCDEABCDEA', correct_count: 10, score: 100, is_passed: true, notes: 'Penguasaan konsep sempurna.' },
         { id: '44444444-4444-4444-8444-444444444410', exam_id: '33333333-3333-4333-8333-333333333302', student_name: 'Jihan Audy', student_nis: '112402', student_answers: 'BCDEABCDEE', correct_count: 9, score: 90, is_passed: true, notes: 'Tuntas KKM.' },
@@ -2048,9 +2154,9 @@
       const sourceYears = replaceYears
         ? (hasExplicitYears ? cfg.academicYears : (Array.isArray(state.academicSettings?.academicYears) && state.academicSettings.academicYears.length > 0 ? state.academicSettings.academicYears : DEFAULT_ACADEMIC_YEARS))
         : [
-            ...(Array.isArray(state.academicSettings?.academicYears) ? state.academicSettings.academicYears : DEFAULT_ACADEMIC_YEARS),
-            ...(Array.isArray(cfg.academicYears) ? cfg.academicYears : [])
-          ];
+          ...(Array.isArray(state.academicSettings?.academicYears) ? state.academicSettings.academicYears : DEFAULT_ACADEMIC_YEARS),
+          ...(Array.isArray(cfg.academicYears) ? cfg.academicYears : [])
+        ];
 
       const headmasterName = String(cfg.headmasterName !== undefined ? cfg.headmasterName : (state.academicSettings?.headmasterName || DEFAULT_HEADMASTER_NAME)).trim() || DEFAULT_HEADMASTER_NAME;
       const headmasterNip = String(cfg.headmasterNip !== undefined ? cfg.headmasterNip : (state.academicSettings?.headmasterNip || DEFAULT_HEADMASTER_NIP)).trim() || DEFAULT_HEADMASTER_NIP;
@@ -3771,7 +3877,7 @@
 
     function ensureXlsxLoaded() {
       if (!window.XLSX) {
-        showToast('Library Excel (.xlsx) gagal dimuat. Pastikan koneksi internet aktif lalu refresh halaman.', 'danger');
+        showToast('Library Excel (.xlsx) masih dimuat atau koneksi terputus. Silakan tunggu sebentar lalu coba lagi.', 'warning');
         return false;
       }
       return true;
@@ -4236,15 +4342,11 @@
         // Pastikan antrean sinkronisasi lokal masuk ke Firebase terlebih dahulu saat load/refresh
         await flushPendingSyncToFirebase();
 
-        // Cek apakah database Firebase benar-benar baru (baik koleksi teachers maupun classes masih kosong)
-        // Jangan pernah menyuntikkan ulang data dummy jika database sudah pernah diinisialisasi / data guru sengaja dihapus admin
-        const [existingTeachersSnap, existingClassesSnap] = await Promise.all([
-          getDocs(query(collection(db, 'teachers'), limit(1))),
-          getDocs(query(collection(db, 'classes'), limit(1)))
-        ]);
+        // Ambil seluruh data langsung (tanpa query pre-check tambahan agar loading cepat)
+        await fetchAllFirebaseData();
 
-        if (existingTeachersSnap.empty && existingClassesSnap.empty) {
-          // Database benar-benar baru pertama kali dipakai: buat daftar kelas default & dokumen konfigurasi saja (tanpa memaksa ulang guru dummy jika sudah dihapus)
+        if (state.teachers.length === 0 && state.classes.length === 0) {
+          // Database benar-benar baru pertama kali dipakai: buat daftar kelas default & dokumen konfigurasi saja
           const seedBatch = writeBatch(db);
           INITIAL_SEED_DATA.classes.forEach(c => {
             const docId = String(c.id);
@@ -4253,9 +4355,8 @@
           const cfgRow = buildAcademicConfigRow();
           seedBatch.set(doc(db, 'classes', String(cfgRow.id)), sanitizeForFirestore(cfgRow), { merge: true });
           await seedBatch.commit();
+          state.classes = structuredClone(INITIAL_SEED_DATA.classes);
         }
-
-        await fetchAllFirebaseData();
         state.lastSyncedAt = new Date();
         saveCacheToStorage();
         saveSubjectsMetaToStorage();
@@ -5234,32 +5335,32 @@
           <div class="flex flex-wrap items-center gap-1.5">
             <button type="button" ${isFirst ? 'disabled' : `onclick="window.handleChangePage('${pageKey}', ${currentPage - 1})"`}
               class="px-3 py-1.5 rounded-full border text-xs font-bold flex items-center gap-1 transition ${isFirst
-                ? 'bg-slate-50 border-slate-200/70 text-slate-300 cursor-not-allowed'
-                : 'bg-white border-slate-200 text-slate-700 hover:bg-indigo-50 hover:text-indigo-700 hover:border-indigo-200'}">
+          ? 'bg-slate-50 border-slate-200/70 text-slate-300 cursor-not-allowed'
+          : 'bg-white border-slate-200 text-slate-700 hover:bg-indigo-50 hover:text-indigo-700 hover:border-indigo-200'}">
               <i data-lucide="chevron-left" class="w-3.5 h-3.5"></i> Sebelumnya
             </button>
 
             <div class="flex items-center gap-1">
               ${pageTokens.map(tok => {
-        if (tok === '...') {
-          return `<span class="px-1.5 text-slate-400 font-bold select-none">...</span>`;
-        }
-        const active = tok === currentPage;
-        return `
+            if (tok === '...') {
+              return `<span class="px-1.5 text-slate-400 font-bold select-none">...</span>`;
+            }
+            const active = tok === currentPage;
+            return `
                   <button type="button" ${active ? 'disabled' : `onclick="window.handleChangePage('${pageKey}', ${tok})"`}
                     class="min-w-[32px] h-8 px-2.5 rounded-full text-xs font-extrabold transition ${active
-                      ? 'bg-indigo-600 text-white shadow-sm cursor-default'
-                      : 'bg-slate-50 hover:bg-indigo-50 text-slate-600 hover:text-indigo-700 border border-slate-200/80'}">
+                ? 'bg-indigo-600 text-white shadow-sm cursor-default'
+                : 'bg-slate-50 hover:bg-indigo-50 text-slate-600 hover:text-indigo-700 border border-slate-200/80'}">
                     ${tok}
                   </button>
                 `;
-      }).join('')}
+          }).join('')}
             </div>
 
             <button type="button" ${isLast ? 'disabled' : `onclick="window.handleChangePage('${pageKey}', ${currentPage + 1})"`}
               class="px-3 py-1.5 rounded-full border text-xs font-bold flex items-center gap-1 transition ${isLast
-                ? 'bg-slate-50 border-slate-200/70 text-slate-300 cursor-not-allowed'
-                : 'bg-white border-slate-200 text-slate-700 hover:bg-indigo-50 hover:text-indigo-700 hover:border-indigo-200'}">
+          ? 'bg-slate-50 border-slate-200/70 text-slate-300 cursor-not-allowed'
+          : 'bg-white border-slate-200 text-slate-700 hover:bg-indigo-50 hover:text-indigo-700 hover:border-indigo-200'}">
               Selanjutnya <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
             </button>
           </div>
@@ -5455,9 +5556,9 @@
               <div class="space-y-1">
                 <button type="button" onclick="window.toggleTeacherMenuCollapse()"
                   class="w-full flex items-center justify-between px-4 py-3 rounded-2xl text-sm font-bold transition-all ${isGuruActive
-                    ? 'bg-indigo-50/80 text-indigo-700'
-                    : 'text-slate-600 hover:bg-slate-100/80 hover:text-slate-900'
-                  }">
+                ? 'bg-indigo-50/80 text-indigo-700'
+                : 'text-slate-600 hover:bg-slate-100/80 hover:text-slate-900'
+              }">
                   <div class="flex items-center gap-3.5 truncate">
                     <i data-lucide="users-round" class="w-[18px] h-[18px] shrink-0"></i>
                     <span class="truncate">Guru</span>
@@ -5467,17 +5568,17 @@
                 <div class="pl-7 pr-1 space-y-1 ${isOpen ? 'block' : 'hidden'}">
                   <button type="button" onclick="window.navigateTeacherSubmenu('akun')"
                     class="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-bold transition-all ${isDataGuruActive
-                      ? 'flowora-btn-primary text-white shadow-sm'
-                      : 'text-slate-500 hover:bg-slate-100/80 hover:text-slate-900'
-                    }">
+                ? 'flowora-btn-primary text-white shadow-sm'
+                : 'text-slate-500 hover:bg-slate-100/80 hover:text-slate-900'
+              }">
                     <i data-lucide="users" class="w-3.5 h-3.5 shrink-0"></i>
                     <span class="truncate">Data Guru</span>
                   </button>
                   <button type="button" onclick="window.navigateTeacherSubmenu('mengajar')"
                     class="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-bold transition-all ${isMengajarActive
-                      ? 'flowora-btn-primary text-white shadow-sm'
-                      : 'text-slate-500 hover:bg-slate-100/80 hover:text-slate-900'
-                    }">
+                ? 'flowora-btn-primary text-white shadow-sm'
+                : 'text-slate-500 hover:bg-slate-100/80 hover:text-slate-900'
+              }">
                     <i data-lucide="book-open" class="w-3.5 h-3.5 shrink-0"></i>
                     <span class="truncate">Mengajar</span>
                   </button>
@@ -5495,9 +5596,9 @@
               <div class="space-y-1">
                 <button type="button" onclick="window.toggleMapelMenuCollapse()"
                   class="w-full flex items-center justify-between px-4 py-3 rounded-2xl text-sm font-bold transition-all ${isMapelActive
-                    ? 'bg-indigo-50/80 text-indigo-700'
-                    : 'text-slate-600 hover:bg-slate-100/80 hover:text-slate-900'
-                  }">
+                ? 'bg-indigo-50/80 text-indigo-700'
+                : 'text-slate-600 hover:bg-slate-100/80 hover:text-slate-900'
+              }">
                   <div class="flex items-center gap-3.5 truncate">
                     <i data-lucide="book-open" class="w-[18px] h-[18px] shrink-0"></i>
                     <span class="truncate">Mapel &amp; Kelas</span>
@@ -5507,17 +5608,17 @@
                 <div class="pl-7 pr-1 space-y-1 ${isOpen ? 'block' : 'hidden'}">
                   <button type="button" onclick="window.navigateMapelKelasSubmenu('mapel')"
                     class="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-bold transition-all ${isSubjActive
-                      ? 'flowora-btn-primary text-white shadow-sm'
-                      : 'text-slate-500 hover:bg-slate-100/80 hover:text-slate-900'
-                    }">
+                ? 'flowora-btn-primary text-white shadow-sm'
+                : 'text-slate-500 hover:bg-slate-100/80 hover:text-slate-900'
+              }">
                     <i data-lucide="book-marked" class="w-3.5 h-3.5 shrink-0"></i>
                     <span class="truncate">Mata Pelajaran</span>
                   </button>
                   <button type="button" onclick="window.navigateMapelKelasSubmenu('kelas')"
                     class="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-bold transition-all ${isClassActive
-                      ? 'flowora-btn-primary text-white shadow-sm'
-                      : 'text-slate-500 hover:bg-slate-100/80 hover:text-slate-900'
-                    }">
+                ? 'flowora-btn-primary text-white shadow-sm'
+                : 'text-slate-500 hover:bg-slate-100/80 hover:text-slate-900'
+              }">
                     <i data-lucide="layout-grid" class="w-3.5 h-3.5 shrink-0"></i>
                     <span class="truncate">Daftar Kelas</span>
                   </button>
@@ -5536,9 +5637,9 @@
               <div class="space-y-1">
                 <button type="button" onclick="window.togglePengaturanMenuCollapse()"
                   class="w-full flex items-center justify-between px-4 py-3 rounded-2xl text-sm font-bold transition-all ${isPengaturanActive
-                    ? 'bg-indigo-50/80 text-indigo-700'
-                    : 'text-slate-600 hover:bg-slate-100/80 hover:text-slate-900'
-                  }">
+                ? 'bg-indigo-50/80 text-indigo-700'
+                : 'text-slate-600 hover:bg-slate-100/80 hover:text-slate-900'
+              }">
                   <div class="flex items-center gap-3.5 truncate">
                     <i data-lucide="settings" class="w-[18px] h-[18px] shrink-0"></i>
                     <span class="truncate">Pengaturan</span>
@@ -5548,25 +5649,25 @@
                 <div class="pl-7 pr-1 space-y-1 ${isOpen ? 'block' : 'hidden'}">
                   <button type="button" onclick="window.navigatePengaturanSubmenu('periode')"
                     class="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-bold transition-all ${isPeriodeActive
-                      ? 'flowora-btn-primary text-white shadow-sm'
-                      : 'text-slate-500 hover:bg-slate-100/80 hover:text-slate-900'
-                    }" title="Tahun Ajaran &amp; Semester">
+                ? 'flowora-btn-primary text-white shadow-sm'
+                : 'text-slate-500 hover:bg-slate-100/80 hover:text-slate-900'
+              }" title="Tahun Ajaran &amp; Semester">
                     <i data-lucide="calendar-range" class="w-3.5 h-3.5 shrink-0"></i>
                     <span class="truncate">Tahun Ajaran &amp; Semester</span>
                   </button>
                   <button type="button" onclick="window.navigatePengaturanSubmenu('kepala_madrasah')"
                     class="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-bold transition-all ${isKepalaActive
-                      ? 'flowora-btn-primary text-white shadow-sm'
-                      : 'text-slate-500 hover:bg-slate-100/80 hover:text-slate-900'
-                    }" title="Kepala Madrasah &amp; Tanda Tangan">
+                ? 'flowora-btn-primary text-white shadow-sm'
+                : 'text-slate-500 hover:bg-slate-100/80 hover:text-slate-900'
+              }" title="Kepala Madrasah &amp; Tanda Tangan">
                     <i data-lucide="award" class="w-3.5 h-3.5 shrink-0"></i>
                     <span class="truncate">Kepala Madrasah &amp; Tanda Tangan</span>
                   </button>
                   <button type="button" onclick="window.navigatePengaturanSubmenu('backup')"
                     class="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-bold transition-all ${isBackupActive
-                      ? 'flowora-btn-primary text-white shadow-sm'
-                      : 'text-slate-500 hover:bg-slate-100/80 hover:text-slate-900'
-                    }" title="Backup &amp; Restore Data">
+                ? 'flowora-btn-primary text-white shadow-sm'
+                : 'text-slate-500 hover:bg-slate-100/80 hover:text-slate-900'
+              }" title="Backup &amp; Restore Data">
                     <i data-lucide="database-backup" class="w-3.5 h-3.5 shrink-0"></i>
                     <span class="truncate">Backup &amp; Restore Data</span>
                   </button>
@@ -5612,9 +5713,9 @@
           <!-- Dashboard Guru -->
           <button type="button" onclick="window.navigateMenu('dashboard')"
             class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-2xl border text-xs font-bold transition-all ${isDashboardActive
-              ? 'flowora-btn-primary text-white border-transparent shadow-md'
-              : 'border-transparent text-slate-600 hover:bg-slate-100/80 hover:text-slate-900'
-            }">
+            ? 'flowora-btn-primary text-white border-transparent shadow-md'
+            : 'border-transparent text-slate-600 hover:bg-slate-100/80 hover:text-slate-900'
+          }">
             <i data-lucide="layout-dashboard" class="w-4 h-4 shrink-0"></i>
             <span class="truncate">Dashboard</span>
           </button>
@@ -5636,9 +5737,9 @@
                 <button type="button" data-subject="${escapeHtml(subjName)}"
                   onclick="window.toggleTeacherSubjectMenuCollapse(this.dataset.subject)"
                   class="w-full flex items-center justify-between gap-2 px-3 py-2 rounded-2xl border text-xs font-bold transition-all ${isSubjActive
-                    ? 'bg-indigo-50/90 text-indigo-700 border-indigo-200/80 shadow-2xs'
-                    : 'border-transparent text-slate-700 hover:bg-slate-100/80 hover:text-slate-900'
-                  }" title="${escapeHtml(subjName)}">
+                ? 'bg-indigo-50/90 text-indigo-700 border-indigo-200/80 shadow-2xs'
+                : 'border-transparent text-slate-700 hover:bg-slate-100/80 hover:text-slate-900'
+              }" title="${escapeHtml(subjName)}">
                   <div class="flex items-center gap-2.5 min-w-0 flex-1">
                     <span class="w-12 h-6 inline-flex items-center justify-center rounded-lg text-[10px] font-black tracking-wide shrink-0 ${isSubjActive ? 'bg-indigo-600 text-white shadow-2xs' : 'bg-slate-100 text-slate-600 border border-slate-200/70'}">${escapeHtml(shortCode)}</span>
                     <span class="truncate text-left text-xs font-bold leading-tight">${escapeHtml(subjName)}</span>
@@ -5647,15 +5748,15 @@
                 </button>
                 <div class="pl-4 pr-1 space-y-1 ${isOpen ? 'block' : 'hidden'}">
                   ${classes.map(cls => {
-                    const isClsActive = isSubjActive && state.selectedTeacherClass === cls;
-                    const roman = toRomanGrade(cls);
-                    return `
+                const isClsActive = isSubjActive && state.selectedTeacherClass === cls;
+                const roman = toRomanGrade(cls);
+                return `
                       <button type="button" data-subject="${escapeHtml(subjName)}" data-class="${escapeHtml(cls)}"
                         onclick="window.navigateTeacherClassMapel(this.dataset.subject, this.dataset.class)"
                         class="w-full flex items-center justify-between gap-2 px-3 py-2 rounded-xl text-xs font-bold transition-all ${isClsActive
-                          ? 'flowora-btn-primary text-white shadow-sm'
-                          : 'text-slate-600 hover:bg-indigo-50/60 hover:text-indigo-700'
-                        }">
+                    ? 'flowora-btn-primary text-white shadow-sm'
+                    : 'text-slate-600 hover:bg-indigo-50/60 hover:text-indigo-700'
+                  }">
                         <div class="flex items-center gap-2.5 min-w-0">
                           <span class="w-7 h-5 inline-flex items-center justify-center rounded-md ${isClsActive ? 'bg-white/20 text-white' : 'bg-slate-100 text-slate-600'} text-[10px] font-black shrink-0">${escapeHtml(roman)}</span>
                           <span class="truncate text-left">${escapeHtml(cls)}</span>
@@ -5663,7 +5764,7 @@
                         <i data-lucide="chevron-right" class="w-3 h-3 shrink-0 ${isClsActive ? 'text-white' : 'text-slate-300'}"></i>
                       </button>
                     `;
-                  }).join('')}
+              }).join('')}
                 </div>
               </div>
             `;
@@ -5687,17 +5788,17 @@
           <div class="space-y-1">
             <button type="button" onclick="window.navigateMenu('analisis_butir')"
               class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-2xl border text-xs font-bold transition-all ${isAnalisisActive
-                ? 'flowora-btn-primary text-white border-transparent shadow-sm'
-                : 'border-transparent text-slate-600 hover:bg-slate-100/80 hover:text-slate-900'
-              }">
+            ? 'flowora-btn-primary text-white border-transparent shadow-sm'
+            : 'border-transparent text-slate-600 hover:bg-slate-100/80 hover:text-slate-900'
+          }">
               <i data-lucide="bar-chart-3" class="w-4 h-4 shrink-0"></i>
               <span class="truncate">Analisis Butir Soal</span>
             </button>
             <button type="button" onclick="window.navigateMenu('remedial_pengayaan')"
               class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-2xl border text-xs font-bold transition-all ${isRemedialActive
-                ? 'flowora-btn-primary text-white border-transparent shadow-sm'
-                : 'border-transparent text-slate-600 hover:bg-slate-100/80 hover:text-slate-900'
-              }">
+            ? 'flowora-btn-primary text-white border-transparent shadow-sm'
+            : 'border-transparent text-slate-600 hover:bg-slate-100/80 hover:text-slate-900'
+          }">
               <i data-lucide="award" class="w-4 h-4 shrink-0"></i>
               <span class="truncate">Remedial &amp; Pengayaan</span>
             </button>
@@ -6086,17 +6187,17 @@
           <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-0.5">
             <button type="button" onclick="window.switchTeacherClassTab('rincian')"
               class="flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-bold transition-all shrink-0 ${activeTab === 'rincian'
-                ? 'bg-emerald-950/50 text-white shadow-inner border border-emerald-400/40 ring-1 ring-white/10'
-                : 'text-emerald-100 hover:bg-white/15 hover:text-white'
-              }">
+          ? 'bg-emerald-950/50 text-white shadow-inner border border-emerald-400/40 ring-1 ring-white/10'
+          : 'text-emerald-100 hover:bg-white/15 hover:text-white'
+        }">
               <i data-lucide="home" class="w-4 h-4"></i>
               <span>Beranda</span>
             </button>
             <button type="button" onclick="window.switchTeacherClassTab('koreksi')"
               class="flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-bold transition-all shrink-0 ${activeTab === 'koreksi'
-                ? 'bg-emerald-950/50 text-white shadow-inner border border-emerald-400/40 ring-1 ring-white/10'
-                : 'text-emerald-100 hover:bg-white/15 hover:text-white'
-              }">
+          ? 'bg-emerald-950/50 text-white shadow-inner border border-emerald-400/40 ring-1 ring-white/10'
+          : 'text-emerald-100 hover:bg-white/15 hover:text-white'
+        }">
               <i data-lucide="pen-tool" class="w-4 h-4"></i>
               <span>Input Jawaban Siswa</span>
             </button>
@@ -6194,9 +6295,9 @@
       const searchQuery = String(state.teacherClassStudentSearch || '').trim().toLowerCase();
       const filteredStudents = searchQuery
         ? classStudents.filter(s =>
-            String(s.nis || '').toLowerCase().includes(searchQuery) ||
-            String(s.full_name || '').toLowerCase().includes(searchQuery)
-          )
+          String(s.nis || '').toLowerCase().includes(searchQuery) ||
+          String(s.full_name || '').toLowerCase().includes(searchQuery)
+        )
         : classStudents;
 
       const pageSize = Number(state.teacherClassStudentPageSize) || 10;
@@ -6209,9 +6310,9 @@
 
       const tableRowsHtml = paginatedStudents.length > 0
         ? paginatedStudents.map((s, idx) => {
-            const rowNumber = startIndex + idx + 1;
-            const genderLabel = s.gender === 'P' ? 'P' : 'L';
-            return `
+          const rowNumber = startIndex + idx + 1;
+          const genderLabel = s.gender === 'P' ? 'P' : 'L';
+          return `
               <tr class="hover:bg-slate-50/80 transition-colors">
                 <td class="py-2.5 px-3 text-center border-r border-slate-200 text-slate-500 font-medium">${rowNumber}</td>
                 <td class="py-2.5 px-4 border-r border-slate-200 font-mono text-slate-600">${escapeHtml(s.nis || '-')}</td>
@@ -6219,7 +6320,7 @@
                 <td class="py-2.5 px-3 text-center font-bold ${genderLabel === 'P' ? 'text-pink-600' : 'text-blue-600'}">${genderLabel}</td>
               </tr>
             `;
-          }).join('')
+        }).join('')
         : `
           <tr>
             <td colspan="4" class="py-8 text-center text-slate-400">
@@ -6577,8 +6678,8 @@
 
               <div class="flex flex-wrap gap-1.5 pt-2.5 border-t border-slate-100">
                 ${classList.map(cls => {
-                  const clsHasExam = subjExams.some(ex => normalizeGradeClass(ex.class_name).toLowerCase() === normalizeGradeClass(cls).toLowerCase());
-                  return `
+            const clsHasExam = subjExams.some(ex => normalizeGradeClass(ex.class_name).toLowerCase() === normalizeGradeClass(cls).toLowerCase());
+            return `
                     <button type="button"
                       data-subject="${escapeHtml(subjName)}"
                       data-class="${escapeHtml(cls)}"
@@ -6590,7 +6691,7 @@
                       ${clsHasExam ? '<span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>' : ''}
                     </button>
                   `;
-                }).join('')}
+          }).join('')}
               </div>
             </div>
           `;
@@ -6626,8 +6727,8 @@
 
             <p class="text-xs md:text-sm text-indigo-100/80 leading-relaxed max-w-xl">
               ${isAdmin
-                ? `Kelola operasional penilaian <strong class="text-white">${allTeachers.length} guru</strong>, <strong class="text-white">${allStudents.length} peserta didik</strong> di <strong class="text-white">${allClasses.length} kelas</strong>, serta pantau <strong class="text-white">${totalExams} paket ulangan</strong> secara real-time.`
-                : `Anda mengampu <strong class="text-white">${subjectEntries.length} mata pelajaran</strong> pada <strong class="text-white">${uniqueAssignedClasses.length} kelas</strong> (${assignedStudentsCount} siswa). Total <strong class="text-white">${totalExams} paket ulangan</strong> tercatat pada periode ini.`}
+          ? `Kelola operasional penilaian <strong class="text-white">${allTeachers.length} guru</strong>, <strong class="text-white">${allStudents.length} peserta didik</strong> di <strong class="text-white">${allClasses.length} kelas</strong>, serta pantau <strong class="text-white">${totalExams} paket ulangan</strong> secara real-time.`
+          : `Anda mengampu <strong class="text-white">${subjectEntries.length} mata pelajaran</strong> pada <strong class="text-white">${uniqueAssignedClasses.length} kelas</strong> (${assignedStudentsCount} siswa). Total <strong class="text-white">${totalExams} paket ulangan</strong> tercatat pada periode ini.`}
             </p>
           </div>
 
@@ -6846,8 +6947,8 @@
 
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
               ${classBreakdown.map(c => {
-                const widthPct = Math.max(6, Math.round((c.total / maxClassStudents) * 100));
-                return `
+            const widthPct = Math.max(6, Math.round((c.total / maxClassStudents) * 100));
+            return `
                   <div class="rounded-2xl p-4 bg-slate-50/70 hover:bg-white border border-slate-200/70 hover:border-indigo-200 hover:shadow-sm transition-all space-y-2.5">
                     <div class="flex items-center justify-between gap-2">
                       <div class="flex items-center gap-2.5 min-w-0">
@@ -6873,7 +6974,7 @@
                     </div>
                   </div>
                 `;
-              }).join('')}
+          }).join('')}
             </div>
           </div>
 
@@ -7290,17 +7391,17 @@
         ? (subjectList.length === 1 && !isAdmin
           ? subjectList.map(name => `<option value="${escapeHtml(name)}" selected>${escapeHtml(name)}</option>`).join('')
           : `<option value="" ${!effectiveInitSubject ? 'selected' : ''}>-- Pilih Mata Pelajaran --</option>` + subjectList.map(name => {
-              const isSel = effectiveInitSubject && name.toLowerCase() === effectiveInitSubject.toLowerCase();
-              return `<option value="${escapeHtml(name)}" ${isSel ? 'selected' : ''}>${escapeHtml(name)}</option>`;
-            }).join(''))
+            const isSel = effectiveInitSubject && name.toLowerCase() === effectiveInitSubject.toLowerCase();
+            return `<option value="${escapeHtml(name)}" ${isSel ? 'selected' : ''}>${escapeHtml(name)}</option>`;
+          }).join(''))
         : `<option value="" selected>${isAdmin ? 'Belum ada mata pelajaran' : 'Belum ada mapel diampu (Atur di Submenu Mengajar)'}</option>`;
 
       const teacherOptions = !isAdmin && state.currentUser
         ? `<option value="${escapeHtml(state.currentUser.id)}" selected>${escapeHtml(state.currentUser.full_name)}</option>`
         : (state.teachers.length > 0
           ? `<option value="" ${!initTeacherId ? 'selected' : ''}>-- Pilih Nama Guru --</option>` + state.teachers.map(t =>
-              `<option value="${t.id}" ${t.id === initTeacherId ? 'selected' : ''}>${escapeHtml(t.full_name)}</option>`
-            ).join('')
+            `<option value="${t.id}" ${t.id === initTeacherId ? 'selected' : ''}>${escapeHtml(t.full_name)}</option>`
+          ).join('')
           : '<option value="" selected>Belum ada data guru</option>');
 
       const qTypeChecklistHtml = QUESTION_TYPE_ORDER.map(qType => {
@@ -7577,9 +7678,9 @@
               </h4>
               <p class="text-[11.5px] ${editingExam ? 'text-amber-800/90' : 'text-indigo-800/90'} mt-0.5 leading-relaxed">
                 ${editingExam
-                  ? 'Perbarui judul, KKM, tanggal, jenis soal, atau kunci jawaban. Perubahan kunci akan otomatis menghitung ulang nilai siswa yang telah diinput.'
-                  : `User guru hanya wajib mengisi <strong>1 kali</strong> paket ulangan dan kunci untuk setiap mata pelajaran dan kelas. Setelah disimpan, paket ini langsung aktif untuk penilaian siswa kelas ini.`
-                }
+            ? 'Perbarui judul, KKM, tanggal, jenis soal, atau kunci jawaban. Perubahan kunci akan otomatis menghitung ulang nilai siswa yang telah diinput.'
+            : `User guru hanya wajib mengisi <strong>1 kali</strong> paket ulangan dan kunci untuk setiap mata pelajaran dan kelas. Setelah disimpan, paket ini langsung aktif untuk penilaian siswa kelas ini.`
+          }
               </p>
             </div>
           </div>
@@ -7753,71 +7854,71 @@
         <!-- Daftar Paket Ulangan -->
         <div class="lg:col-span-7 glass-surface rounded-3xl p-6 space-y-4">
           ${(() => {
-        let classFilterOptionsHtml = '';
-        if (isWaliLockedClass) {
-          state.examClassFilter = tRole.assignedGrade;
-          classFilterOptionsHtml = `<option value="${escapeHtml(tRole.assignedGrade)}" selected>${escapeHtml(tRole.assignedGrade)}</option>`;
-        } else {
-          const classChoices = sortClassNamesNatural(visibleExams.map(ex => ex.class_name));
-          if (state.examClassFilter !== 'ALL' && !classChoices.includes(state.examClassFilter)) {
-            state.examClassFilter = 'ALL';
+          let classFilterOptionsHtml = '';
+          if (isWaliLockedClass) {
+            state.examClassFilter = tRole.assignedGrade;
+            classFilterOptionsHtml = `<option value="${escapeHtml(tRole.assignedGrade)}" selected>${escapeHtml(tRole.assignedGrade)}</option>`;
+          } else {
+            const classChoices = sortClassNamesNatural(visibleExams.map(ex => ex.class_name));
+            if (state.examClassFilter !== 'ALL' && !classChoices.includes(state.examClassFilter)) {
+              state.examClassFilter = 'ALL';
+            }
+            classFilterOptionsHtml = `<option value="ALL" ${state.examClassFilter === 'ALL' ? 'selected' : ''}>Semua Kelas</option>` +
+              classChoices.map(cls => `<option value="${escapeHtml(cls)}" ${cls === state.examClassFilter ? 'selected' : ''}>${escapeHtml(cls)}</option>`).join('');
           }
-          classFilterOptionsHtml = `<option value="ALL" ${state.examClassFilter === 'ALL' ? 'selected' : ''}>Semua Kelas</option>` +
-            classChoices.map(cls => `<option value="${escapeHtml(cls)}" ${cls === state.examClassFilter ? 'selected' : ''}>${escapeHtml(cls)}</option>`).join('');
-        }
 
-        const isSingleSubject = !isAdmin && subjectList.length === 1;
-        let subjectFilterOptionsHtml = '';
-        if (isSingleSubject) {
-          state.examSubjectFilter = subjectList[0];
-          subjectFilterOptionsHtml = `<option value="${escapeHtml(subjectList[0])}" selected>${escapeHtml(subjectList[0])}</option>`;
-        } else if (subjectList.length > 1 && !isAdmin) {
-          if (state.examSubjectFilter !== 'ALL' && !subjectList.some(s => s.toLowerCase() === state.examSubjectFilter.toLowerCase())) {
-            state.examSubjectFilter = 'ALL';
+          const isSingleSubject = !isAdmin && subjectList.length === 1;
+          let subjectFilterOptionsHtml = '';
+          if (isSingleSubject) {
+            state.examSubjectFilter = subjectList[0];
+            subjectFilterOptionsHtml = `<option value="${escapeHtml(subjectList[0])}" selected>${escapeHtml(subjectList[0])}</option>`;
+          } else if (subjectList.length > 1 && !isAdmin) {
+            if (state.examSubjectFilter !== 'ALL' && !subjectList.some(s => s.toLowerCase() === state.examSubjectFilter.toLowerCase())) {
+              state.examSubjectFilter = 'ALL';
+            }
+            subjectFilterOptionsHtml = `<option value="ALL" ${state.examSubjectFilter === 'ALL' ? 'selected' : ''}>Semua Mapel</option>` +
+              subjectList.map(subj => `<option value="${escapeHtml(subj)}" ${subj.toLowerCase() === state.examSubjectFilter.toLowerCase() ? 'selected' : ''}>${escapeHtml(subj)}</option>`).join('');
+          } else {
+            const examsForSubjects = state.examClassFilter === 'ALL'
+              ? visibleExams
+              : visibleExams.filter(ex => ex.class_name === state.examClassFilter);
+            const subjectChoices = Array.from(new Set(examsForSubjects.map(ex => String(ex.subject || '').trim()).filter(Boolean)))
+              .sort((a, b) => a.localeCompare(b, 'id'));
+            if (state.examSubjectFilter !== 'ALL' && !subjectChoices.some(s => s.toLowerCase() === state.examSubjectFilter.toLowerCase())) {
+              state.examSubjectFilter = 'ALL';
+            }
+            subjectFilterOptionsHtml = `<option value="ALL" ${state.examSubjectFilter === 'ALL' ? 'selected' : ''}>Semua Mapel</option>` +
+              subjectChoices.map(subj => `<option value="${escapeHtml(subj)}" ${subj.toLowerCase() === state.examSubjectFilter.toLowerCase() ? 'selected' : ''}>${escapeHtml(subj)}</option>`).join('');
           }
-          subjectFilterOptionsHtml = `<option value="ALL" ${state.examSubjectFilter === 'ALL' ? 'selected' : ''}>Semua Mapel</option>` +
-            subjectList.map(subj => `<option value="${escapeHtml(subj)}" ${subj.toLowerCase() === state.examSubjectFilter.toLowerCase() ? 'selected' : ''}>${escapeHtml(subj)}</option>`).join('');
-        } else {
-          const examsForSubjects = state.examClassFilter === 'ALL'
-            ? visibleExams
-            : visibleExams.filter(ex => ex.class_name === state.examClassFilter);
-          const subjectChoices = Array.from(new Set(examsForSubjects.map(ex => String(ex.subject || '').trim()).filter(Boolean)))
-            .sort((a, b) => a.localeCompare(b, 'id'));
-          if (state.examSubjectFilter !== 'ALL' && !subjectChoices.some(s => s.toLowerCase() === state.examSubjectFilter.toLowerCase())) {
-            state.examSubjectFilter = 'ALL';
-          }
-          subjectFilterOptionsHtml = `<option value="ALL" ${state.examSubjectFilter === 'ALL' ? 'selected' : ''}>Semua Mapel</option>` +
-            subjectChoices.map(subj => `<option value="${escapeHtml(subj)}" ${subj.toLowerCase() === state.examSubjectFilter.toLowerCase() ? 'selected' : ''}>${escapeHtml(subj)}</option>`).join('');
-        }
 
-        const q = isScopedClassView ? '' : String(state.examSearchQuery || '').trim().toLowerCase();
-        const filteredExams = visibleExams.filter(ex => {
-          if (isScopedClassView) {
-            const clsMatch = String(ex.class_name || '').trim().toLowerCase() === String(state.selectedTeacherClass || '').trim().toLowerCase();
-            const subjMatch = isSameSubject(ex.subject, state.selectedTeacherSubject);
-            return clsMatch && subjMatch;
-          }
-          if (state.examClassFilter !== 'ALL' && ex.class_name !== state.examClassFilter) return false;
-          if (state.examSubjectFilter !== 'ALL' && String(ex.subject || '').toLowerCase() !== state.examSubjectFilter.toLowerCase()) return false;
-          if (q) {
-            const teacherObj = state.teachers.find(t => t.id === ex.teacher_id) || getSubjectTeacher(ex.subject, ex.class_name);
-            const hay = `${ex.title || ''} ${ex.subject || ''} ${ex.class_name || ''} ${teacherObj?.full_name || ''} ${ex.exam_date || ''}`.toLowerCase();
-            if (!hay.includes(q)) return false;
-          }
-          return true;
-        });
+          const q = isScopedClassView ? '' : String(state.examSearchQuery || '').trim().toLowerCase();
+          const filteredExams = visibleExams.filter(ex => {
+            if (isScopedClassView) {
+              const clsMatch = String(ex.class_name || '').trim().toLowerCase() === String(state.selectedTeacherClass || '').trim().toLowerCase();
+              const subjMatch = isSameSubject(ex.subject, state.selectedTeacherSubject);
+              return clsMatch && subjMatch;
+            }
+            if (state.examClassFilter !== 'ALL' && ex.class_name !== state.examClassFilter) return false;
+            if (state.examSubjectFilter !== 'ALL' && String(ex.subject || '').toLowerCase() !== state.examSubjectFilter.toLowerCase()) return false;
+            if (q) {
+              const teacherObj = state.teachers.find(t => t.id === ex.teacher_id) || getSubjectTeacher(ex.subject, ex.class_name);
+              const hay = `${ex.title || ''} ${ex.subject || ''} ${ex.class_name || ''} ${teacherObj?.full_name || ''} ${ex.exam_date || ''}`.toLowerCase();
+              if (!hay.includes(q)) return false;
+            }
+            return true;
+          });
 
-        const defaultClassFilter = isWaliLockedClass ? tRole.assignedGrade : 'ALL';
-        const defaultSubjectFilter = isSingleSubject ? subjectList[0] : 'ALL';
-        const hasActiveFilters = !isScopedClassView && (state.examClassFilter !== defaultClassFilter || state.examSubjectFilter !== defaultSubjectFilter || q !== '');
-        const examsPage = paginateItems(filteredExams, 'exams');
-        const badgeCountText = isScopedClassView
-          ? `${filteredExams.length} Paket`
-          : (hasActiveFilters
-            ? `${filteredExams.length} dari ${visibleExams.length} Paket`
-            : `${visibleExams.length} Paket`);
+          const defaultClassFilter = isWaliLockedClass ? tRole.assignedGrade : 'ALL';
+          const defaultSubjectFilter = isSingleSubject ? subjectList[0] : 'ALL';
+          const hasActiveFilters = !isScopedClassView && (state.examClassFilter !== defaultClassFilter || state.examSubjectFilter !== defaultSubjectFilter || q !== '');
+          const examsPage = paginateItems(filteredExams, 'exams');
+          const badgeCountText = isScopedClassView
+            ? `${filteredExams.length} Paket`
+            : (hasActiveFilters
+              ? `${filteredExams.length} dari ${visibleExams.length} Paket`
+              : `${visibleExams.length} Paket`);
 
-        return `
+          return `
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
             <div>
               <h3 class="text-base font-extrabold text-slate-900">Daftar Paket Ulangan Tersimpan</h3>
@@ -7854,27 +7955,27 @@
             ${examsPage.totalItems === 0 ? `
               <div class="py-10 text-center text-xs text-slate-400">
                 ${isScopedClassView
-              ? `Belum ada paket ulangan tersimpan untuk ${escapeHtml(state.selectedTeacherSubject)} (${escapeHtml(state.selectedTeacherClass)}).`
-              : (hasActiveFilters
-                ? 'Tidak ada paket ulangan yang sesuai dengan filter.'
-                : (visibleExams.length === 0 && state.exams.length > 0
-                  ? 'Belum ada paket ulangan yang sesuai dengan kelas/mapel ampuan Anda.'
-                  : 'Belum ada paket ulangan tersimpan.'))}
+                ? `Belum ada paket ulangan tersimpan untuk ${escapeHtml(state.selectedTeacherSubject)} (${escapeHtml(state.selectedTeacherClass)}).`
+                : (hasActiveFilters
+                  ? 'Tidak ada paket ulangan yang sesuai dengan filter.'
+                  : (visibleExams.length === 0 && state.exams.length > 0
+                    ? 'Belum ada paket ulangan yang sesuai dengan kelas/mapel ampuan Anda.'
+                    : 'Belum ada paket ulangan tersimpan.'))}
               </div>
             ` : examsPage.items.map(ex => {
-        const s = computeExamStatistics(ex);
-        const exMeta = s.examMeta || decodeExamMeta(ex);
-        const teacherObj = state.teachers.find(t => t.id === ex.teacher_id) || getSubjectTeacher(ex.subject, ex.class_name);
-        const isSelected = ex.id === state.activeExamId;
-        const isEditingCard = Boolean(editingExam && ex.id === editingExam.id);
-        const typeBadgesHtml = exMeta.sections.map(sec => {
-          const badgeLabel = exMeta.isMultiType
-            ? `${sec.typeMeta.shortLabel} (${sec.count})`
-            : `${sec.typeMeta.label}`;
-          return `<span class="px-2.5 py-0.5 rounded-full border text-[10px] font-extrabold ${sec.typeMeta.badgeClass}">${badgeLabel}</span>`;
-        }).join(' ');
+                      const s = computeExamStatistics(ex);
+                      const exMeta = s.examMeta || decodeExamMeta(ex);
+                      const teacherObj = state.teachers.find(t => t.id === ex.teacher_id) || getSubjectTeacher(ex.subject, ex.class_name);
+                      const isSelected = ex.id === state.activeExamId;
+                      const isEditingCard = Boolean(editingExam && ex.id === editingExam.id);
+                      const typeBadgesHtml = exMeta.sections.map(sec => {
+                        const badgeLabel = exMeta.isMultiType
+                          ? `${sec.typeMeta.shortLabel} (${sec.count})`
+                          : `${sec.typeMeta.label}`;
+                        return `<span class="px-2.5 py-0.5 rounded-full border text-[10px] font-extrabold ${sec.typeMeta.badgeClass}">${badgeLabel}</span>`;
+                      }).join(' ');
 
-        return `
+                      return `
                 <div class="p-4 rounded-2xl border transition ${isEditingCard ? 'bg-amber-50/40 border-amber-300 ring-2 ring-amber-200/70 shadow-sm' : (isSelected ? 'bg-indigo-50/70 border-indigo-300 shadow-sm' : 'bg-white border-slate-200/80 hover:border-slate-300')} flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                   <div class="space-y-1.5">
                     <div class="flex items-center gap-2 flex-wrap">
@@ -7933,11 +8034,11 @@
                   </div>
                 </div>
               `;
-      }).join('')}
+                    }).join('')}
           </div>
           ${renderPaginationBar(examsPage)}
         `;
-      })()}
+        })()}
         </div>
 
       </div>
@@ -8889,15 +8990,15 @@
               <input type="hidden" id="student-name" value="${escapeHtml(initStudentName)}" />
               <input type="hidden" id="student-nis" value="${escapeHtml(initStudentNis)}" />
             ` : (quickPickData && quickPickData.listToPick.length > 0 ? (() => {
-        const { matchingStudents, entries, lockedCount, remainingCount } = quickPickData;
-        const quickOptionsHtml = entries.map(({ student: stu, existingRes }) => {
-          if (existingRes) {
-            return `<option value="${stu.id}" disabled class="text-slate-400">🔒 ${escapeHtml(stu.full_name)} • NIS: ${escapeHtml(stu.nis)} (Sudah Terisi • Nilai ${existingRes.score})</option>`;
-          }
-          const isSelected = autoNextStudent && autoNextStudent.id === stu.id;
-          return `<option value="${stu.id}"${isSelected ? ' selected' : ''}>${escapeHtml(stu.full_name)} • NIS: ${escapeHtml(stu.nis)} (${escapeHtml(stu.class_name)})</option>`;
-        }).join('');
-        return `
+          const { matchingStudents, entries, lockedCount, remainingCount } = quickPickData;
+          const quickOptionsHtml = entries.map(({ student: stu, existingRes }) => {
+            if (existingRes) {
+              return `<option value="${stu.id}" disabled class="text-slate-400">🔒 ${escapeHtml(stu.full_name)} • NIS: ${escapeHtml(stu.nis)} (Sudah Terisi • Nilai ${existingRes.score})</option>`;
+            }
+            const isSelected = autoNextStudent && autoNextStudent.id === stu.id;
+            return `<option value="${stu.id}"${isSelected ? ' selected' : ''}>${escapeHtml(stu.full_name)} • NIS: ${escapeHtml(stu.nis)} (${escapeHtml(stu.class_name)})</option>`;
+          }).join('');
+          return `
               <div>
                 <div class="flex items-center justify-between mb-1.5 gap-2">
                   <label class="block text-xs font-bold text-slate-700">Pilih Cepat dari Data Siswa</label>
@@ -8921,7 +9022,7 @@
                 <input type="hidden" id="student-name" value="${escapeHtml(initStudentName)}" />
                 <input type="hidden" id="student-nis" value="${escapeHtml(initStudentNis)}" />
               </div>`;
-      })() : `
+        })() : `
               <div class="grid grid-cols-3 gap-3">
                 <div class="col-span-2">
                   <label class="block text-xs font-bold text-slate-700 mb-1.5">Nama Lengkap Siswa</label>
@@ -8990,9 +9091,9 @@
           </div>
 
           ${(() => {
-        const sortedInputResults = sortByNameAlphabetical(stats.results, 'student_name', 'student_nis');
-        const resultsPage = paginateItems(sortedInputResults, 'inputResults');
-        return `
+          const sortedInputResults = sortByNameAlphabetical(stats.results, 'student_name', 'student_nis');
+          const resultsPage = paginateItems(sortedInputResults, 'inputResults');
+          return `
           <div class="overflow-x-auto custom-scroll">
             <table class="w-full text-left border-collapse">
               <thead>
@@ -9009,11 +9110,11 @@
                 ${resultsPage.totalItems === 0 ? `
                   <tr><td colspan="6" class="py-8 text-center text-slate-400">Belum ada jawaban siswa yang diinput pada ulangan ini.</td></tr>
                 ` : resultsPage.items.map(r => {
-        const graded = scoreStudentResponse(exam, r.student_answers);
-        const ansBadges = renderStudentAnswerChips(graded);
-        const isEditingRow = Boolean(editingResult && editingResult.id === r.id);
+            const graded = scoreStudentResponse(exam, r.student_answers);
+            const ansBadges = renderStudentAnswerChips(graded);
+            const isEditingRow = Boolean(editingResult && editingResult.id === r.id);
 
-        return `
+            return `
                     <tr class="transition ${isEditingRow ? 'bg-amber-50/70' : 'hover:bg-slate-50/80'}">
                       <td class="py-3 px-3">
                         <div class="font-bold text-slate-900 flex items-center gap-1.5 flex-wrap">
@@ -9048,13 +9149,13 @@
                       </td>
                     </tr>
                   `;
-      }).join('')}
+          }).join('')}
               </tbody>
             </table>
           </div>
           ${renderPaginationBar(resultsPage)}
         `;
-      })()}
+        })()}
         </div>
 
       </div>
@@ -9358,7 +9459,7 @@
         correct_count: graded.correctCount,
         score,
         is_passed: isPassed,
-        notes: notes || (isPassed ? 'Tuntas KKM dengan baik.' : 'Perlu remedial pada butir soal yang belum tuntas.')
+        notes: notes || (isPassed ? 'Tuntas KKM dengan baik.' : 'Melaksanakan asesmen ulang untuk mengetahui peningkatan hasil belajar')
       };
 
       const prevEditingId = state.editingResultId;
@@ -9497,8 +9598,8 @@
 
       const keyStripHtml = isMulti
         ? examMeta.sections.map(sec =>
-            `<span style="margin-right:10px;"><strong>${escapeHtml(sec.typeMeta.shortLabel)}</strong> (No. ${sec.startNumber}–${sec.endNumber}${isNumericQuestionType(sec.questionType) || sec.scorePerItem !== 1 ? `, ${sec.maxTotalScore} Poin` : ''}): <code style="font-family:monospace; font-weight:800; color:#312e81;">${escapeHtml(sec.displayKey)}</code></span>`
-          ).join(' ')
+          `<span style="margin-right:10px;"><strong>${escapeHtml(sec.typeMeta.shortLabel)}</strong> (No. ${sec.startNumber}–${sec.endNumber}${isNumericQuestionType(sec.questionType) || sec.scorePerItem !== 1 ? `, ${sec.maxTotalScore} Poin` : ''}): <code style="font-family:monospace; font-weight:800; color:#312e81;">${escapeHtml(sec.displayKey)}</code></span>`
+        ).join(' ')
         : `<strong>${isNumType ? 'Bobot Maks per Nomor' : `Kunci Jawaban ${examMeta.typeMeta.shortLabel}`}:</strong> <code style="font-family:monospace; font-weight:800; color:#312e81;">${escapeHtml(examMeta.displayKey)}</code>`;
 
       const alphabeticalResults = sortByNameAlphabetical(stats.results, 'student_name', 'student_nis');
@@ -9607,8 +9708,8 @@
                 ${escapeHtml(formatWeakQuestionsLabel(exam, examMeta, r.student_answers))}
               </td>
               <td>
-                <div style="font-weight:700; color:#0f172a;">${r.score < 55 ? 'Pembelajaran Ulang & Tes Ulang' : 'Bimbingan Tutor Sebaya'}</div>
-                ${r.notes ? `<div style="font-size:9px; color:#475569;">${escapeHtml(r.notes)}</div>` : ''}
+                <div style="font-weight:700; color:#0f172a;">Melaksanakan asesmen ulang untuk mengetahui peningkatan hasil belajar</div>
+                ${r.notes && r.notes !== 'Perlu remedial pada butir soal yang belum tuntas.' && r.notes !== 'Melaksanakan asesmen ulang untuk mengetahui peningkatan hasil belajar' ? `<div style="font-size:9px; color:#475569; margin-top:2px;">${escapeHtml(r.notes)}</div>` : ''}
               </td>
             </tr>
           `).join('');
@@ -9626,7 +9727,7 @@
                 <span class="pr-pill pr-pill-emerald">${r.score}</span>
               </td>
               <td style="font-weight:600; color:#047857;">
-                ${r.score >= 90 ? 'Tutor Sebaya & Eksplorasi Soal Olimpiade/HOTS' : 'Eksplorasi Materi Lanjutan & Pendalaman Konsep'}
+                ${r.score >= 90 ? 'Memberikan latihan soal tambahan & Soal Olimpiade/HOTS' : 'Eksplorasi Materi Lanjutan & Pendalaman Konsep'}
               </td>
             </tr>
           `).join('');
@@ -9947,8 +10048,8 @@
         </div>
 
         ${(() => {
-        const itemsPage = paginateItems(stats.itemAnalysis, 'itemAnalysis');
-        return `
+          const itemsPage = paginateItems(stats.itemAnalysis, 'itemAnalysis');
+          return `
         <div class="overflow-x-auto custom-scroll">
           <table class="w-full text-left border-collapse">
             <thead>
@@ -9966,26 +10067,26 @@
               ${itemsPage.totalItems === 0 ? `
                 <tr><td colspan="7" class="py-8 text-center text-slate-400">Belum ada data jawaban siswa untuk dianalisis.</td></tr>
               ` : stats.itemAnalysis.map((item, idx) => {
-        const isOnPage = idx >= itemsPage.startIndex && idx < itemsPage.endIndex;
-        const itemType = item.questionType || qType;
-        const itemTypeMeta = QUESTION_TYPES[itemType] || QUESTION_TYPES.PG;
-        const itemIsNum = isNumericQuestionType(itemType);
-        let distCell = '';
-        if (itemIsNum) {
-          distCell = `
+            const isOnPage = idx >= itemsPage.startIndex && idx < itemsPage.endIndex;
+            const itemType = item.questionType || qType;
+            const itemTypeMeta = QUESTION_TYPES[itemType] || QUESTION_TYPES.PG;
+            const itemIsNum = isNumericQuestionType(itemType);
+            let distCell = '';
+            if (itemIsNum) {
+              distCell = `
             <div class="inline-flex items-center gap-1.5 bg-slate-100 px-3 py-1 rounded-xl font-bold text-slate-700">
               <span>Rata ${item.meanScore}</span>
               <span class="text-slate-400">/</span>
               <span class="text-indigo-600">${item.maxScore}</span>
             </div>`;
-        } else if (itemType === 'BS') {
-          distCell = `
+            } else if (itemType === 'BS') {
+              distCell = `
             <div class="inline-flex items-center gap-2 bg-slate-100 px-3 py-1 rounded-xl">
               <span class="${item.key === 'B' ? 'font-extrabold text-indigo-600' : ''}">B:${item.optionCounts.B}</span>•
               <span class="${item.key === 'S' ? 'font-extrabold text-indigo-600' : ''}">S:${item.optionCounts.S}</span>
             </div>`;
-        } else {
-          distCell = `
+            } else {
+              distCell = `
             <div class="inline-flex items-center gap-1 bg-slate-100 px-2.5 py-1 rounded-xl">
               <span class="${item.key === 'A' ? 'font-extrabold text-indigo-600' : ''}">A:${item.optionCounts.A}</span>•
               <span class="${item.key === 'B' ? 'font-extrabold text-indigo-600' : ''}">B:${item.optionCounts.B}</span>•
@@ -9993,9 +10094,9 @@
               <span class="${item.key === 'D' ? 'font-extrabold text-indigo-600' : ''}">D:${item.optionCounts.D}</span>•
               <span class="${item.key === 'E' ? 'font-extrabold text-indigo-600' : ''}">E:${item.optionCounts.E}</span>
             </div>`;
-        }
+            }
 
-        return `
+            return `
                 <tr class="${isOnPage ? 'hover:bg-slate-50/80 transition' : 'print-only-row hover:bg-slate-50/80 transition'}">
                   <td class="py-3.5 px-3 font-extrabold text-slate-900">
                     <div class="flex items-center gap-1.5 flex-wrap">
@@ -10037,13 +10138,13 @@
                   </td>
                 </tr>
               `;
-      }).join('')}
+          }).join('')}
             </tbody>
           </table>
         </div>
         ${renderPaginationBar(itemsPage)}
         `;
-      })()}
+        })()}
       </div>
     `;
     }
@@ -10107,8 +10208,8 @@
           </div>
 
           ${(() => {
-        const remPage = paginateItems(remedialStudents, 'remedial');
-        return `
+          const remPage = paginateItems(remedialStudents, 'remedial');
+          return `
           <div class="overflow-x-auto">
             <table class="w-full text-left border-collapse">
               <thead>
@@ -10123,8 +10224,8 @@
                 ${remPage.totalItems === 0 ? `
                   <tr><td colspan="4" class="py-8 text-center text-emerald-600 font-bold">Luar biasa! Seluruh siswa di kelas ini telah TUNTAS mencapai KKM.</td></tr>
                 ` : remedialStudents.map((r, idx) => {
-          const isOnPage = idx >= remPage.startIndex && idx < remPage.endIndex;
-          return `
+            const isOnPage = idx >= remPage.startIndex && idx < remPage.endIndex;
+            return `
                   <tr class="${isOnPage ? 'hover:bg-amber-50/30' : 'print-only-row hover:bg-amber-50/30'}">
                     <td class="py-3 px-3">
                       <div class="font-bold text-slate-900">${escapeHtml(r.student_name)}</div>
@@ -10137,18 +10238,18 @@
                       ${escapeHtml(formatWeakQuestionsLabel(exam, examMeta, r.student_answers))}
                     </td>
                     <td class="py-3 px-3 text-slate-600">
-                      <div class="font-semibold text-slate-800">${r.score < 55 ? 'Pembelajaran Ulang & Tes Ulang' : 'Bimbingan Tutor Sebaya'}</div>
-                      <div class="text-[11px] text-slate-400">${escapeHtml(r.notes || '')}</div>
+                      <div class="font-semibold text-slate-800 leading-snug">Melaksanakan asesmen ulang untuk mengetahui peningkatan hasil belajar</div>
+                      ${r.notes && r.notes !== 'Perlu remedial pada butir soal yang belum tuntas.' && r.notes !== 'Melaksanakan asesmen ulang untuk mengetahui peningkatan hasil belajar' ? `<div class="text-[11px] text-slate-400 mt-0.5">${escapeHtml(r.notes)}</div>` : ''}
                     </td>
                   </tr>
                 `;
-        }).join('')}
+          }).join('')}
               </tbody>
             </table>
           </div>
           ${renderPaginationBar(remPage)}
         `;
-      })()}
+        })()}
         </div>
 
         <!-- Right (5 cols): Daftar Siswa Program Pengayaan -->
@@ -10167,19 +10268,19 @@
           </div>
 
           ${(() => {
-        const enrPage = paginateItems(enrichmentStudents, 'enrichment');
-        return `
+          const enrPage = paginateItems(enrichmentStudents, 'enrichment');
+          return `
           <div class="space-y-2.5">
             ${enrPage.totalItems === 0 ? `
               <div class="py-8 text-center text-xs text-slate-400">Belum ada siswa yang mencapai batas KKM.</div>
             ` : enrichmentStudents.map((r, idx) => {
-          const isOnPage = idx >= enrPage.startIndex && idx < enrPage.endIndex;
-          return `
+            const isOnPage = idx >= enrPage.startIndex && idx < enrPage.endIndex;
+            return `
               <div class="p-3.5 rounded-2xl bg-emerald-50/40 border border-emerald-100 items-center justify-between gap-3 ${isOnPage ? 'flex' : 'print-only-flex'}">
                 <div>
                   <div class="text-xs font-bold text-slate-900">${escapeHtml(r.student_name)} <span class="text-slate-400 font-normal">(${escapeHtml(r.student_nis)})</span></div>
                   <div class="text-[11px] text-emerald-700 font-medium mt-0.5">
-                    ${r.score >= 90 ? 'Rekomendasi: Tutor Sebaya & Soal Olimpiade/HOTS' : 'Rekomendasi: Eksplorasi Materi Lanjutan'}
+                    ${r.score >= 90 ? 'Rekomendasi: Memberikan latihan soal tambahan & Soal Olimpiade/HOTS' : 'Rekomendasi: Eksplorasi Materi Lanjutan'}
                   </div>
                 </div>
                 <div class="text-base font-extrabold text-emerald-600 bg-white px-3 py-1 rounded-xl border border-emerald-200">
@@ -10187,11 +10288,11 @@
                 </div>
               </div>
             `;
-        }).join('')}
+          }).join('')}
           </div>
           ${renderPaginationBar(enrPage)}
         `;
-      })()}
+        })()}
         </div>
 
       </div>
@@ -10228,7 +10329,7 @@
         const graded = scoreStudentResponse(exam, r.student_answers);
         const defaultNote = isPassed
           ? 'Tuntas KKM; diberikan pengayaan materi.'
-          : 'Perlu remedial pada butir soal yang belum tuntas.';
+          : 'Melaksanakan asesmen ulang untuk mengetahui peningkatan hasil belajar';
         const noteVal = r.notes || defaultNote;
 
         if (showPointsCol) {
@@ -10280,15 +10381,15 @@
         ['No', 'NIS / NISN', 'Nama Siswa', 'Nilai Akhir', 'KKM', 'Kurang dari KKM', 'Bentuk Tindak Lanjut', 'Catatan'],
         ...(remedialList.length > 0
           ? remedialList.map((r, idx) => [
-              idx + 1,
-              String(r.student_nis || '-'),
-              r.student_name || '-',
-              Number(r.score) || 0,
-              Number(exam.kkm) || 75,
-              Math.max(0, Number(exam.kkm) - Number(r.score)),
-              'Bimbingan Ulang / Tes Remedial',
-              r.notes || 'Perlu remedial pada butir soal yang belum tuntas.'
-            ])
+            idx + 1,
+            String(r.student_nis || '-'),
+            r.student_name || '-',
+            Number(r.score) || 0,
+            Number(exam.kkm) || 75,
+            Math.max(0, Number(exam.kkm) - Number(r.score)),
+              'Melaksanakan asesmen ulang untuk mengetahui peningkatan hasil belajar',
+              r.notes && r.notes !== 'Perlu remedial pada butir soal yang belum tuntas.' && r.notes !== 'Melaksanakan asesmen ulang untuk mengetahui peningkatan hasil belajar' ? r.notes : '-'
+          ])
           : [['-', '-', 'Tidak ada siswa yang perlu remedial (semua tuntas KKM).', '-', '-', '-', '-', '-']])
       ];
 
@@ -10301,14 +10402,14 @@
         ['No', 'NIS / NISN', 'Nama Siswa', 'Nilai Akhir', 'KKM', 'Bentuk Tindak Lanjut', 'Catatan'],
         ...(enrichmentList.length > 0
           ? enrichmentList.map((r, idx) => [
-              idx + 1,
-              String(r.student_nis || '-'),
-              r.student_name || '-',
-              Number(r.score) || 0,
-              Number(exam.kkm) || 75,
-              'Pengayaan Materi & Soal HOTS',
-              r.notes || 'Tuntas KKM; diberikan pengayaan materi.'
-            ])
+            idx + 1,
+            String(r.student_nis || '-'),
+            r.student_name || '-',
+            Number(r.score) || 0,
+            Number(exam.kkm) || 75,
+            'Pengayaan Materi & Soal HOTS',
+            r.notes || 'Tuntas KKM; diberikan pengayaan materi.'
+          ])
           : [['-', '-', 'Belum ada siswa yang mencapai KKM.', '-', '-', '-', '-']])
       ];
 
@@ -10369,21 +10470,6 @@
           </button>
         </div>
 
-        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-100 pb-5">
-          <div>
-            <div class="flex items-center gap-3 flex-wrap">
-              <h3 class="text-lg md:text-xl font-extrabold text-slate-900">${activeTab === 'kelas' ? 'Daftar Kelas' : 'Daftar Mata Pelajaran'}</h3>
-              ${activeTab === 'kelas'
-                ? `<span class="px-3.5 py-1 rounded-full bg-emerald-50 text-emerald-700 text-xs md:text-sm font-extrabold">${sortedClasses.length} Kelas</span>`
-                : `<span class="px-3.5 py-1 rounded-full bg-indigo-50 text-indigo-700 text-xs md:text-sm font-extrabold">${sortedSubjects.length} Mapel</span>`
-              }
-            </div>
-            <p class="text-xs md:text-sm text-slate-500 mt-1">
-              ${activeTab === 'kelas'
-                ? 'Kelola daftar rombongan belajar / kelas madrasah, penetapan wali kelas, serta pantau jumlah siswa &amp; ulangan'
-                : 'Kelola daftar mata pelajaran madrasah dan atur urutan tampilan'
-              }
-            </p>
           </div>
           ${activeTab === 'kelas' ? `
             <button type="button" onclick="window.handleOpenAddClassModal()"
@@ -10414,10 +10500,10 @@
                   ${subjPage.totalItems === 0 ? `
                     <tr><td colspan="3" class="py-14 text-center text-sm text-slate-400">Belum ada mata pelajaran. Klik <strong>+ Tambah Mapel</strong> untuk menambahkan.</td></tr>
                   ` : subjPage.items.map((subj, idx) => {
-                    const globalIdx = subjPage.startIndex + idx;
-                    const isFirst = globalIdx === 0;
-                    const isLast = globalIdx === sortedSubjects.length - 1;
-                    return `
+          const globalIdx = subjPage.startIndex + idx;
+          const isFirst = globalIdx === 0;
+          const isLast = globalIdx === sortedSubjects.length - 1;
+          return `
                     <tr class="hover:bg-slate-50/80 transition">
                       <td class="py-4 px-4 font-bold text-slate-400 text-center text-sm">${globalIdx + 1}</td>
                       <td class="py-4 px-4">
@@ -10449,7 +10535,7 @@
                       </td>
                     </tr>
                   `;
-                  }).join('')}
+        }).join('')}
                 </tbody>
               </table>
             </div>
@@ -10474,12 +10560,12 @@
                   ${clsPage.totalItems === 0 ? `
                     <tr><td colspan="6" class="py-14 text-center text-sm text-slate-400">Belum ada kelas. Klik <strong>+ Tambah Kelas</strong> untuk menambahkan rombel baru.</td></tr>
                   ` : clsPage.items.map((cls, idx) => {
-                    const studentCount = (state.students || []).filter(s => String(s.class_name || '').trim().toLowerCase() === cls.class_name.toLowerCase()).length;
-                    const examCount = (state.exams || []).filter(e => String(e.class_name || '').trim().toLowerCase() === cls.class_name.toLowerCase()).length;
-                    const homeroom = getHomeroomTeacherForClass(cls.class_name);
-                    const homeroomName = homeroom ? (homeroom.full_name || homeroom.username) : (cls.homeroom_teacher || '');
+          const studentCount = (state.students || []).filter(s => String(s.class_name || '').trim().toLowerCase() === cls.class_name.toLowerCase()).length;
+          const examCount = (state.exams || []).filter(e => String(e.class_name || '').trim().toLowerCase() === cls.class_name.toLowerCase()).length;
+          const homeroom = getHomeroomTeacherForClass(cls.class_name);
+          const homeroomName = homeroom ? (homeroom.full_name || homeroom.username) : (cls.homeroom_teacher || '');
 
-                    return `
+          return `
                     <tr class="hover:bg-slate-50/80 transition">
                       <td class="py-4 px-4 font-bold text-slate-400 text-center text-sm">${clsPage.startIndex + idx + 1}</td>
                       <td class="py-4 px-4">
@@ -10523,7 +10609,7 @@
                       </td>
                     </tr>
                     `;
-                  }).join('')}
+        }).join('')}
                 </tbody>
               </table>
             </div>
@@ -11009,7 +11095,7 @@
         `;
       }
 
-        openConfirmModal(
+      openConfirmModal(
         'Hapus Kelas',
         warningHtml,
         async () => {
@@ -11067,7 +11153,7 @@
       const filterOptionsHtml = isWaliLocked
         ? `<option value="${escapeHtml(tRole.assignedGrade)}" selected>${escapeHtml(tRole.assignedGrade)}</option>`
         : `<option value="ALL" ${classFilter === 'ALL' ? 'selected' : ''}>Semua Kelas</option>` +
-          getAvailableClassNames().map(c => `<option value="${escapeHtml(c)}" ${classFilter === c ? 'selected' : ''}>${escapeHtml(c)}</option>`).join('');
+        getAvailableClassNames().map(c => `<option value="${escapeHtml(c)}" ${classFilter === c ? 'selected' : ''}>${escapeHtml(c)}</option>`).join('');
 
       const subtitleText = isAdmin
         ? 'Kelola daftar siswa per kelas, NIS/NISN, atau impor massal via Excel (.xlsx)'
@@ -11891,9 +11977,9 @@
               ${filteredSubjects.length === 0 ? `
                 <tr><td colspan="4" class="py-12 text-center text-slate-400">Tidak ada mata pelajaran yang cocok dengan pencarian "<strong>${escapeHtml(state.mengajarSearchQuery)}</strong>".</td></tr>
               ` : filteredSubjects.map((subjName, idx) => {
-                const assignedTeacher = getTeachingAssignment(selectedClass, subjName);
-                const isAssigned = Boolean(assignedTeacher && assignedTeacher.full_name);
-                return `
+        const assignedTeacher = getTeachingAssignment(selectedClass, subjName);
+        const isAssigned = Boolean(assignedTeacher && assignedTeacher.full_name);
+        return `
                   <tr class="hover:bg-indigo-50/30 transition">
                     <td class="py-3 px-3 text-center font-bold text-slate-400">${idx + 1}</td>
                     <td class="py-3 px-4 font-bold text-slate-800 text-sm">${escapeHtml(subjName)}</td>
@@ -11903,9 +11989,9 @@
                         class="w-full px-3.5 py-2 rounded-xl border ${isAssigned ? 'border-indigo-300 bg-indigo-50/40 text-indigo-950 font-bold' : 'border-slate-300 bg-white text-slate-400 font-medium'} text-xs focus:outline-none focus:ring-2 focus:ring-indigo-500 transition">
                         <option value="">-Pilih Guru-</option>
                         ${state.teachers.map(t => {
-                          const isSelected = assignedTeacher && (assignedTeacher.id === t.id || assignedTeacher.full_name.toLowerCase() === t.full_name.toLowerCase());
-                          return `<option value="${escapeHtml(t.id)}" ${isSelected ? 'selected' : ''}>${escapeHtml(t.full_name)}</option>`;
-                        }).join('')}
+          const isSelected = assignedTeacher && (assignedTeacher.id === t.id || assignedTeacher.full_name.toLowerCase() === t.full_name.toLowerCase());
+          return `<option value="${escapeHtml(t.id)}" ${isSelected ? 'selected' : ''}>${escapeHtml(t.full_name)}</option>`;
+        }).join('')}
                       </select>
                     </td>
                     <td class="py-2.5 px-4 text-center whitespace-nowrap">
@@ -11923,7 +12009,7 @@
                     </td>
                   </tr>
                 `;
-              }).join('')}
+      }).join('')}
             </tbody>
           </table>
         </div>
@@ -13637,8 +13723,8 @@
                     </td>
                   </tr>
                 ` : rekapPage.items.map((stu, idx) => {
-                  const stats = getStudentRecapStats(stu, classExams);
-                  return `
+        const stats = getStudentRecapStats(stu, classExams);
+        return `
                   <tr class="hover:bg-indigo-50/20 transition">
                     <td class="py-3 px-3.5 font-bold text-slate-400 text-center">${rekapPage.startIndex + idx + 1}</td>
                     <td class="py-3 px-3.5 font-mono font-bold text-indigo-700 text-center">${escapeHtml(stu.nis || '-')}</td>
@@ -13684,7 +13770,7 @@
                     </td>
                   </tr>
                   `;
-                }).join('')}
+      }).join('')}
               </tbody>
             </table>
           </div>
@@ -13878,7 +13964,7 @@
             missedButirHtml = `<span style="color:#047857; font-weight:700;">✓ 100% Benar</span>`;
           }
 
-          notesText = summary.notes || (summary.isPassed ? 'Tuntas mencapai KKM' : 'Perlu bimbingan remedial pada butir yang belum tuntas');
+          notesText = summary.notes || (summary.isPassed ? 'Tuntas mencapai KKM' : 'Melaksanakan asesmen ulang untuk mengetahui peningkatan hasil belajar');
         } else if (summary && !hasResult) {
           notesText = 'Belum mengikuti asesmen';
         }
@@ -14071,7 +14157,7 @@
 
           correctStr = correctItems.length > 0 ? ('No. ' + correctItems.map(i => i.number).join(', ') + ` (${correctItems.length} butir)`) : 'Tidak ada';
           missedStr = missedItems.length > 0 ? ('No. ' + missedItems.map(i => i.number).join(', ') + ` (${missedItems.length} butir)`) : '✓ 100% Benar';
-          notesVal = summary.notes || (summary.isPassed ? 'Tuntas mencapai KKM' : 'Perlu program remedial');
+          notesVal = summary.notes || (summary.isPassed ? 'Tuntas mencapai KKM' : 'Melaksanakan asesmen ulang untuk mengetahui peningkatan hasil belajar');
         } else if (summary && !hasResult) {
           notesVal = 'Belum mengikuti asesmen';
         }
@@ -14165,7 +14251,7 @@
             e.score,
             e.status,
             weakLabel,
-            e.isPassed ? 'Pengayaan Materi Lanjutan & Latihan HOTS' : (e.notes || 'Bimbingan tutor sebaya & penugasan remedial')
+            e.isPassed ? 'Pengayaan Materi Lanjutan & Latihan HOTS' : 'Melaksanakan asesmen ulang untuk mengetahui peningkatan hasil belajar'
           ]);
         });
       }
@@ -14268,8 +14354,8 @@
             ${students.length === 0 ? `
               <tr><td colspan="${6 + classExams.length}" style="text-align:center; padding:16px; color:#64748b;">Belum ada siswa di kelas ini.</td></tr>
             ` : students.map((stu, idx) => {
-              const stats = getStudentRecapStats(stu, classExams);
-              return `
+        const stats = getStudentRecapStats(stu, classExams);
+        return `
                 <tr>
                   <td style="text-align:center; font-weight:bold;">${idx + 1}</td>
                   <td style="text-align:center; font-family:monospace; font-weight:bold; color:#4338ca;">${escapeHtml(stu.nis || '-')}</td>
@@ -14288,14 +14374,14 @@
                   </td>
                 </tr>
               `;
-            }).join('')}
+      }).join('')}
             <tr style="background:#f1f5f9; font-weight:800;">
               <td colspan="4" style="text-align:right; padding:6px 10px;">RATA-RATA KELAS:</td>
               ${classExams.map(e => {
-                const examResults = (state.examResults || []).filter(r => r.exam_id === e.id);
-                const avg = examResults.length > 0 ? (examResults.reduce((s, r) => s + Number(r.score), 0) / examResults.length).toFixed(1) : '-';
-                return `<td style="text-align:center; font-size:9.5px;">${avg}</td>`;
-              }).join('')}
+        const examResults = (state.examResults || []).filter(r => r.exam_id === e.id);
+        const avg = examResults.length > 0 ? (examResults.reduce((s, r) => s + Number(r.score), 0) / examResults.length).toFixed(1) : '-';
+        return `<td style="text-align:center; font-size:9.5px;">${avg}</td>`;
+      }).join('')}
               <td style="text-align:center; font-size:10.5px; color:#4338ca;">${classAvgScore}</td>
               <td style="text-align:center;">${classicalMastery}% Tuntas</td>
             </tr>
@@ -14467,7 +14553,7 @@
             missedButirHtml = `<span class="text-emerald-700 font-bold">✓ 100% Benar</span>`;
           }
 
-          notesText = summary.notes || (summary.isPassed ? 'Tuntas mencapai KKM' : 'Perlu bimbingan remedial pada butir yang belum tuntas');
+          notesText = summary.notes || (summary.isPassed ? 'Tuntas mencapai KKM' : 'Melaksanakan asesmen ulang untuk mengetahui peningkatan hasil belajar');
         } else if (summary && !hasResult) {
           notesText = 'Belum mengikuti asesmen';
         }
@@ -14639,7 +14725,7 @@
       if (el && text) el.textContent = text;
     }
 
-    async function hideRefreshLoader({ minDisplayMs = 450 } = {}) {
+    async function hideRefreshLoader({ minDisplayMs = 150 } = {}) {
       const splash = document.getElementById('session-restore-splash');
       if (!splash || splash.classList.contains('is-hidden')) return;
       const startedAt = Number(window.__sihasulLoadStart || Date.now());
@@ -14648,7 +14734,7 @@
         await sleep(minDisplayMs - elapsed);
       }
       splash.classList.add('is-fading-out');
-      await sleep(380);
+      await sleep(220);
       splash.classList.add('is-hidden');
     }
 
@@ -14661,7 +14747,7 @@
       const loaderSafetyTimer = setTimeout(() => {
         document.documentElement.classList.remove('sihasul-restoring-session');
         hideRefreshLoader({ minDisplayMs: 0 });
-      }, 6000);
+      }, 3000);
 
       const tabGuruBtn = document.getElementById('tab-role-guru');
       const tabAdminBtn = document.getElementById('tab-role-admin');
@@ -14671,7 +14757,7 @@
       if (window.lucide) lucide.createIcons();
       registerSingleFilePWA();
       loadAcademicSettingsFromStorage();
-      loadCacheFromStorage();
+      const hasCachedData = loadCacheFromStorage();
       populateLoginAcademicSelectors({ preserveSelection: false });
 
       const loginYearEl = document.getElementById('login-academic-year');
@@ -14683,7 +14769,7 @@
 
       // Pulihkan workspace terlebih dahulu secara instan agar tidak ada jeda / flash halaman login saat refresh
       if (savedSession?.currentUser) {
-        setRefreshLoaderStatus('Memulihkan sesi & menyinkronkan data...');
+        setRefreshLoaderStatus('Memulihkan sesi...');
         if (savedSession.currentUser.role === 'admin') {
           savedSession.currentUser.full_name = 'Administrator';
           savedSession.currentUser.subject = 'MIS. Nurul Islam Km. 5';
@@ -14708,11 +14794,15 @@
         await enterWorkspace({ animate: false, fromRefresh: true });
         document.documentElement.classList.remove('sihasul-restoring-session');
         updateSyncBadge('syncing', 'Menyinkronkan...');
+        if (hasCachedData) {
+          clearTimeout(loaderSafetyTimer);
+          hideRefreshLoader({ minDisplayMs: 120 });
+        }
       } else {
         setRefreshLoaderStatus('Menyiapkan halaman masuk...');
         document.documentElement.classList.remove('sihasul-restoring-session');
         clearTimeout(loaderSafetyTimer);
-        await hideRefreshLoader({ minDisplayMs: 520 });
+        await hideRefreshLoader({ minDisplayMs: 120 });
       }
 
       const authCheckPromise = (async () => {
@@ -14742,17 +14832,17 @@
         }
       })();
 
-      if (state.currentUser) {
+      if (state.currentUser && !hasCachedData) {
         setRefreshLoaderStatus('Menyinkronkan data terbaru dari Firebase...');
       }
 
       const setupPromise = autoSetupDatabase();
 
-      // Di workspace (sesi aktif): tunggu auth & sync hingga maksimal 1.4 detik lalu fade-out mulus
-      if (state.currentUser) {
-        await Promise.race([Promise.all([authCheckPromise, setupPromise]), sleep(1400)]);
+      // Jika belum ada cache lokal saat sesi aktif, tunggu maksimal 700ms sebelum tampilkan workspace
+      if (state.currentUser && !hasCachedData) {
+        await Promise.race([Promise.all([authCheckPromise, setupPromise]), sleep(700)]);
         clearTimeout(loaderSafetyTimer);
-        await hideRefreshLoader({ minDisplayMs: 520 });
+        await hideRefreshLoader({ minDisplayMs: 150 });
       }
 
       await Promise.all([authCheckPromise, setupPromise]);
@@ -14796,7 +14886,7 @@
 
       if (window.lucide) lucide.createIcons();
       clearTimeout(loaderSafetyTimer);
-      await hideRefreshLoader({ minDisplayMs: 480 });
+      await hideRefreshLoader({ minDisplayMs: 120 });
     }
 
     if (document.readyState === 'loading') {
