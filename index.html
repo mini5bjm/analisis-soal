@@ -30,7 +30,7 @@
   <script src="https://cdn.tailwindcss.com"></script>
 
   <!-- Lucide Icons (pinned + deferred, non-blocking) -->
-  <script defer src="https://cdn.jsdelivr.net/npm/lucide@0.469.0/dist/umd/lucide.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/lucide@0.511.0/dist/umd/lucide.min.js"></script>
 
   <!-- SheetJS (Excel .xlsx Template, Import & Ekspor - deferred so it never blocks first paint) -->
   <script defer src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
@@ -10484,8 +10484,23 @@
       const sortedSubjects = state.subjects.slice();
       const rawClasses = (state.classes || []).filter(c => c && c.id !== ACADEMIC_CONFIG_ROW_ID && c.class_name !== ACADEMIC_CONFIG_CLASS_NAME);
       const sortedClassNames = sortClassNamesNatural(rawClasses.map(c => c.class_name));
-          </div>
-          ${activeTab === 'kelas' ? `
+      const classByName = new Map(rawClasses.map(c => [String(c.class_name || '').trim().toLowerCase(), c]));
+      const sortedClasses = sortedClassNames
+        .map(name => classByName.get(String(name || '').trim().toLowerCase()))
+        .filter(Boolean);
+      const subjPage = paginateItems(sortedSubjects, 'subjects');
+      const clsPage = paginateItems(sortedClasses, 'classes');
+
+      return `
+      <div class="glass-surface rounded-3xl p-6 md:p-8 space-y-6">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-5 border-b border-slate-100">
+          <div class="flex items-center gap-2.5 flex-wrap">
+            <h3 class="text-lg font-extrabold text-slate-900">
+              ${activeTab === 'kelas' ? 'Daftar Kelas' : 'Daftar Mata Pelajaran'}
+            </h3>
+            <span class="px-3 py-1 rounded-full ${activeTab === 'kelas' ? 'bg-emerald-50 text-emerald-700' : 'bg-indigo-50 text-indigo-700'} text-xs font-extrabold">
+              ${activeTab === 'kelas' ? `${sortedClasses.length} Kelas` : `${sortedSubjects.length} Mapel`}
+            </span>
             <button type="button" onclick="window.handleOpenAddClassModal()"
               class="px-5 py-2.5 rounded-full flowora-btn-primary text-white text-xs md:text-sm font-bold flex items-center gap-2 shadow-sm shrink-0 self-start md:self-auto">
               <i data-lucide="plus" class="w-4 h-4"></i> Tambah Kelas
