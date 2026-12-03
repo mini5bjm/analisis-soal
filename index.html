@@ -10487,6 +10487,7 @@
       const activeTab = state.mapelKelasActiveTab || 'mapel';
       const sortedSubjects = state.subjects.slice();
       const rawClasses = (state.classes || []).filter(c => c && c.id !== ACADEMIC_CONFIG_ROW_ID && c.class_name !== ACADEMIC_CONFIG_CLASS_NAME);
+      const sortedClassNames = sortClassNamesNatural(rawClasses.map(c => c.class_name));
       const classByName = new Map(rawClasses.map(c => [String(c.class_name || '').trim().toLowerCase(), c]));
       const sortedClasses = sortedClassNames
         .map(name => classByName.get(String(name || '').trim().toLowerCase()))
