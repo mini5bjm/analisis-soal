@@ -3342,11 +3342,28 @@
     };
 
     window.toggleTeacherSubjectMenuCollapse = function (subjectName) {
-      if (state.openTeacherSubjectMenu === subjectName) {
-        state.openTeacherSubjectMenu = null;
-      } else {
-        state.openTeacherSubjectMenu = subjectName;
+      const subjClassesMap = getTeacherSubjectClassesMap(state.currentUser);
+      const matchedKey = Object.keys(subjClassesMap).find(k => isSameSubject(k, subjectName)) || subjectName;
+      const classes = subjClassesMap[matchedKey] || [];
+      const isAlreadyViewingThisSubject = state.activeMenu === 'mapel_kelas_detail' &&
+        isSameSubject(state.selectedTeacherSubject, matchedKey);
+
+      if (classes.length === 1) {
+        window.navigateTeacherClassMapel(matchedKey, classes[0]);
+        return;
       }
+
+      if (classes.length > 1) {
+        if (!isAlreadyViewingThisSubject) {
+          window.navigateTeacherClassMapel(matchedKey, classes[0]);
+          return;
+        }
+        state.openTeacherSubjectMenu = isSameSubject(state.openTeacherSubjectMenu, matchedKey) ? null : matchedKey;
+        renderNavigationMenus();
+        return;
+      }
+
+      state.openTeacherSubjectMenu = isSameSubject(state.openTeacherSubjectMenu, subjectName) ? null : subjectName;
       renderNavigationMenus();
     };
 
@@ -5759,8 +5776,8 @@
 
           subjectEntries.forEach(([subjName, classes]) => {
             const shortCode = getSubjectShortCode(subjName);
-            const isSubjActive = state.activeMenu === 'mapel_kelas_detail' && state.selectedTeacherSubject === subjName;
-            const isOpen = state.openTeacherSubjectMenu === subjName;
+            const isSubjActive = state.activeMenu === 'mapel_kelas_detail' && isSameSubject(state.selectedTeacherSubject, subjName);
+            const isOpen = isSameSubject(state.openTeacherSubjectMenu, subjName);
 
             navHtml += `
               <div class="space-y-1">
@@ -5782,7 +5799,7 @@
                 const roman = toRomanGrade(cls);
                 return `
                       <button type="button" data-subject="${escapeHtml(subjName)}" data-class="${escapeHtml(cls)}"
-                        onclick="window.navigateTeacherClassMapel(this.dataset.subject, this.dataset.class)"
+                        onclick="event.stopPropagation(); window.navigateTeacherClassMapel(this.dataset.subject, this.dataset.class)"
                         class="w-full flex items-center justify-between gap-2 px-3 py-2 rounded-xl text-xs font-bold transition-all ${isClsActive
                     ? 'flowora-btn-primary text-white shadow-sm'
                     : 'text-slate-600 hover:bg-indigo-50/60 hover:text-indigo-700'
@@ -6689,7 +6706,8 @@
           });
 
           return `
-            <div class="group rounded-2xl p-4 bg-white border border-slate-200/80 hover:border-indigo-300/80 hover:shadow-md transition-all duration-200 flex flex-col justify-between gap-3.5">
+            <div ${classList.length > 0 ? `data-subject="${escapeHtml(subjName)}" data-class="${escapeHtml(classList[0])}" onclick="window.navigateTeacherClassMapel(this.dataset.subject, this.dataset.class)"` : ''}
+              class="group rounded-2xl p-4 bg-white border border-slate-200/80 hover:border-indigo-300/80 hover:shadow-md transition-all duration-200 flex flex-col justify-between gap-3.5 ${classList.length > 0 ? 'cursor-pointer' : ''}">
               <div class="flex items-start gap-3">
                 <span class="w-12 h-10 rounded-xl ${theme.badge} shadow-sm flex items-center justify-center text-[11px] font-black tracking-wide shrink-0">
                   ${escapeHtml(shortCode)}
@@ -6713,7 +6731,7 @@
                     <button type="button"
                       data-subject="${escapeHtml(subjName)}"
                       data-class="${escapeHtml(cls)}"
-                      onclick="window.navigateTeacherClassMapel(this.dataset.subject, this.dataset.class)"
+                      onclick="event.stopPropagation(); window.navigateTeacherClassMapel(this.dataset.subject, this.dataset.class)"
                       class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl border text-[11.5px] font-extrabold transition-all shadow-2xs cursor-pointer ${theme.pill}"
                       title="Buka Input Jawaban ${escapeHtml(subjName)} - ${escapeHtml(cls)}">
                       <span class="w-4 h-4 rounded-md bg-slate-900/10 text-[9.5px] font-black flex items-center justify-center">${escapeHtml(toRomanGrade(cls))}</span>
